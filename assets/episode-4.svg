@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 598" role="img">
+<title>Episode 4, initial state and two final states</title>
+<rect width="1200" height="598" rx="14" fill="#101011"/>
+<defs>
+<radialGradient id="si" cx=".35" cy=".2" r=".9"><stop stop-color="#ffe2c9"/><stop offset=".7" stop-color="#f8975b"/><stop offset="1" stop-color="#a44d28"/></radialGradient>
+<radialGradient id="c" cx=".35" cy=".2" r=".9"><stop stop-color="#79797b"/><stop offset=".7" stop-color="#3d3d40"/><stop offset="1" stop-color="#242427"/></radialGradient>
+</defs>
+<text x="200" y="58" text-anchor="middle" fill="#ff9a5d" font-family="Arial, sans-serif" font-size="28">C1   /   Episode 4</text>
+<text x="600" y="58" text-anchor="middle" fill="#faf5eb" font-family="Arial, sans-serif" font-size="28">Graph Double DQN</text>
+<text x="1000" y="58" text-anchor="middle" fill="#faf5eb" font-family="Arial, sans-serif" font-size="28">Dose-aware</text>
+<path d="M400 35V501 M800 35V501 M48 518H1152" stroke="#454546"/>
+<path d="M172.79 432.64L172.79 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M172.79 369.83L227.19 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M172.79 369.83L118.4 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M227.19 338.43L227.19 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M227.19 338.43L281.58 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M227.19 275.62L172.79 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M227.19 275.62L281.58 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M172.79 244.22L172.79 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M172.79 244.22L118.4 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M172.79 181.42L227.19 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M172.79 181.42L118.4 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M227.19 150.01L227.19 87.21" stroke="#58585a" stroke-width="5"/>
+<path d="M227.19 150.01L281.58 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M281.58 432.64L281.58 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M281.58 369.83L335.97 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M335.97 338.43L335.97 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M335.97 275.62L281.58 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M281.58 244.22L281.58 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M281.58 181.42L335.97 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M335.97 150.01L335.97 87.21" stroke="#58585a" stroke-width="5"/>
+<path d="M64.01 432.64L64.01 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M64.01 369.83L118.4 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M118.4 338.43L118.4 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M118.4 275.62L64.01 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M64.01 244.22L64.01 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M64.01 181.42L118.4 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M118.4 150.01L118.4 87.21" stroke="#58585a" stroke-width="5"/>
+<g transform="translate(172.79 432.64)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(172.79 369.83)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="31" fill="none" stroke="#ff9a5d" stroke-width="3" stroke-dasharray="6.09 6.09"/>
+<circle r="19" fill="url(#c)"/>
+<text x="0" y="7" text-anchor="middle" fill="#faf5eb" font-family="Arial, sans-serif" font-size="20">1</text>
+</g>
+<g transform="translate(227.19 338.43)">
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">2</text>
+</g>
+<g transform="translate(227.19 275.62)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="19" fill="url(#c)"/>
+<text x="0" y="7" text-anchor="middle" fill="#faf5eb" font-family="Arial, sans-serif" font-size="20">3</text>
+</g>
+<g transform="translate(172.79 244.22)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(172.79 181.42)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="19" fill="url(#c)"/>
+<text x="0" y="7" text-anchor="middle" fill="#faf5eb" font-family="Arial, sans-serif" font-size="20">5</text>
+</g>
+<g transform="translate(227.19 150.01)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(227.19 87.21)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(281.58 432.64)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(281.58 369.83)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">9</text>
+</g>
+<g transform="translate(335.97 338.43)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(335.97 275.62)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(281.58 244.22)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(281.58 181.42)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(335.97 150.01)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(335.97 87.21)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(64.01 432.64)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(64.01 369.83)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(118.4 338.43)">
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">18</text>
+</g>
+<g transform="translate(118.4 275.62)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(64.01 244.22)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(64.01 181.42)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(118.4 150.01)">
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">22</text>
+</g>
+<g transform="translate(118.4 87.21)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<text x="200" y="475" text-anchor="middle" fill="#c5c1bd" font-family="Arial, sans-serif" font-size="24">First aim at site 1</text>
+<path d="M572.79 432.64L572.79 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M572.79 369.83L627.19 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M572.79 369.83L518.4 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M627.19 338.43L627.19 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M627.19 338.43L681.58 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M627.19 275.62L572.79 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M627.19 275.62L681.58 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M572.79 244.22L572.79 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M572.79 244.22L518.4 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M572.79 181.42L627.19 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M572.79 181.42L518.4 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M627.19 150.01L627.19 87.21" stroke="#58585a" stroke-width="5"/>
+<path d="M627.19 150.01L681.58 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M681.58 432.64L681.58 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M681.58 369.83L735.97 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M735.97 338.43L735.97 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M735.97 275.62L681.58 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M681.58 244.22L681.58 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M681.58 181.42L735.97 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M735.97 150.01L735.97 87.21" stroke="#58585a" stroke-width="5"/>
+<path d="M464.01 432.64L464.01 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M464.01 369.83L518.4 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M518.4 338.43L518.4 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M518.4 275.62L464.01 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M464.01 244.22L464.01 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M464.01 181.42L518.4 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M518.4 150.01L518.4 87.21" stroke="#58585a" stroke-width="5"/>
+<g transform="translate(572.79 432.64)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(572.79 369.83)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">1</text>
+</g>
+<g transform="translate(627.19 338.43)">
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">2</text>
+</g>
+<g transform="translate(627.19 275.62)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="19" fill="url(#c)"/>
+<text x="0" y="7" text-anchor="middle" fill="#faf5eb" font-family="Arial, sans-serif" font-size="20">3</text>
+</g>
+<g transform="translate(572.79 244.22)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(572.79 181.42)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="19" fill="url(#c)"/>
+<text x="0" y="7" text-anchor="middle" fill="#faf5eb" font-family="Arial, sans-serif" font-size="20">5</text>
+</g>
+<g transform="translate(627.19 150.01)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(627.19 87.21)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(681.58 432.64)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(681.58 369.83)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">9</text>
+</g>
+<g transform="translate(735.97 338.43)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(735.97 275.62)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(681.58 244.22)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(681.58 181.42)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(735.97 150.01)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(735.97 87.21)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(464.01 432.64)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(464.01 369.83)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(518.4 338.43)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(518.4 275.62)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(464.01 244.22)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(464.01 181.42)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(518.4 150.01)">
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">22</text>
+</g>
+<g transform="translate(518.4 87.21)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<text x="600" y="475" text-anchor="middle" fill="#faf5eb" font-family="Arial, sans-serif" font-size="24">Damage after 7 shots</text>
+<path d="M972.79 432.64L972.79 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M972.79 369.83L1027.19 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M972.79 369.83L918.4 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M1027.19 338.43L1027.19 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M1027.19 338.43L1081.58 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M1027.19 275.62L972.79 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M1027.19 275.62L1081.58 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M972.79 244.22L972.79 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M972.79 244.22L918.4 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M972.79 181.42L1027.19 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M972.79 181.42L918.4 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M1027.19 150.01L1027.19 87.21" stroke="#58585a" stroke-width="5"/>
+<path d="M1027.19 150.01L1081.58 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M1081.58 432.64L1081.58 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M1081.58 369.83L1135.97 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M1135.97 338.43L1135.97 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M1135.97 275.62L1081.58 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M1081.58 244.22L1081.58 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M1081.58 181.42L1135.97 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M1135.97 150.01L1135.97 87.21" stroke="#58585a" stroke-width="5"/>
+<path d="M864.01 432.64L864.01 369.83" stroke="#58585a" stroke-width="5"/>
+<path d="M864.01 369.83L918.4 338.43" stroke="#58585a" stroke-width="5"/>
+<path d="M918.4 338.43L918.4 275.62" stroke="#58585a" stroke-width="5"/>
+<path d="M918.4 275.62L864.01 244.22" stroke="#58585a" stroke-width="5"/>
+<path d="M864.01 244.22L864.01 181.42" stroke="#58585a" stroke-width="5"/>
+<path d="M864.01 181.42L918.4 150.01" stroke="#58585a" stroke-width="5"/>
+<path d="M918.4 150.01L918.4 87.21" stroke="#58585a" stroke-width="5"/>
+<g transform="translate(972.79 432.64)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(972.79 369.83)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">1</text>
+</g>
+<g transform="translate(1027.19 338.43)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(1027.19 275.62)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">3</text>
+</g>
+<g transform="translate(972.79 244.22)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(972.79 181.42)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">5</text>
+</g>
+<g transform="translate(1027.19 150.01)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(1027.19 87.21)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(1081.58 432.64)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(1081.58 369.83)">
+<circle r="26" fill="#101011" stroke="#faf5eb" stroke-width="2.4"/>
+<circle r="21" fill="url(#si)"/>
+<text x="0" y="7" text-anchor="middle" fill="#21140a" font-family="Arial, sans-serif" font-size="20">9</text>
+</g>
+<g transform="translate(1135.97 338.43)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(1135.97 275.62)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(1081.58 244.22)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(1081.58 181.42)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(1135.97 150.01)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(1135.97 87.21)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(864.01 432.64)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(864.01 369.83)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(918.4 338.43)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(918.4 275.62)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(864.01 244.22)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(864.01 181.42)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(918.4 150.01)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<g transform="translate(918.4 87.21)">
+<circle r="11" fill="url(#c)"/>
+</g>
+<text x="1000" y="475" text-anchor="middle" fill="#faf5eb" font-family="Arial, sans-serif" font-size="24">Complete after 3 shots</text>
+<circle cx="162" cy="559" r="13" fill="url(#si)"/><circle cx="482" cy="559" r="14" fill="none" stroke="#faf5eb" stroke-width="2"/><circle cx="840" cy="559" r="16" stroke="#ff9a5d" stroke-width="3" stroke-dasharray="5 5" fill="none"/>
+<text x="190" y="567" text-anchor="start" fill="#faf5eb" font-family="Arial, sans-serif" font-size="23">Silicon</text>
+<text x="509" y="567" text-anchor="start" fill="#faf5eb" font-family="Arial, sans-serif" font-size="23">Target site</text>
+<text x="871" y="567" text-anchor="start" fill="#faf5eb" font-family="Arial, sans-serif" font-size="23">First graph action</text>
+</svg>

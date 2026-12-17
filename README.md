@@ -1,58 +1,56 @@
-# OBO · One Bond Over
+![OBO, One Bond Over. Microscopy Hackathon 3, challenge 3.18.](assets/obo.svg)
 
-<img align="right" src="web/graphene.webp" width="32%" alt="Four silicon atoms forming a Y in a model of graphene">
+**Can a graph policy place four silicon atoms on a target it never saw in training?** In simulated graphene, the agent completed **3,541 of 4,000** builds on C1. The dose-aware baseline completed 3,531. The agent damaged 99 fewer sheets, but used 2.08 more synthetic exposure units per attempt.
 
-**Elias Lehner · TU Wien**
+[Two-minute film](web/AtomFab-Overview.mp4) / [English captions](web/AtomFab-Overview.srt) / [Two-page PDF](web/AtomFab-Hackathon-Summary.pdf) / [Notebook](submission/OBO.ipynb) / [Submission ZIP](submission/fabrication.zip) / [Offline demo](web/index.html)
 
-[Machine Learning for Microscopy Hackathon 3](https://kaliningroup.github.io/mic_hackathon_3/) · Challenge 3.18
+<picture>
+  <source media="(max-width: 580px)" srcset="assets/episode-5-mobile.svg">
+  <img src="assets/episode-5.svg" width="100%" alt="Episode 5 starts with silicon at 2, 3, 9 and 21. The graph policy aims at 22 first and fills all four rings. Dose-aware ends with three rings filled and a damaged sheet.">
+</picture>
 
-I trained a graph network to choose where to aim a simulated electron beam and how much exposure to use. On a four-atom target it had never seen, the submitted agent completed **3,541 of 4,000 builds**. It damaged 99 fewer sheets than the dose-aware baseline, at a cost of 2.08 extra exposure units per attempt on average.
+**Episode 5.** The policy aims at site 22 even though it lies outside the target. That move puts silicon one bond from site 5. The next two shots move silicon from 2 to 1 and from 22 to 5. Dose-aware fills site 1 first. Its second shot at 22 damages the sheet.
 
-[Two-minute film](web/AtomFab-Overview.mp4) · [Project summary](web/AtomFab-Hackathon-Summary.pdf) · [Graph policy and replay](submission/fabrication.zip) · [Demo notebook](submission/OBO.ipynb)
+**[Episode 4 reverses the outcome.](assets/episode-4.svg)** The first shot aims at 1 but lands at 19. Later the policy tries site 3 four times in a row. The first three attempts miss and the fourth damages the sheet. Dose-aware finishes in three.
 
-## Follow an atom through the simulation
+What changed across 4,000 paired attempts?
+-------------------------------------------
 
-Download and extract the [repository ZIP](https://github.com/eliaslehner/OBO/archive/refs/heads/main.zip). Open [web/index.html](web/index.html) locally in Chrome or Edge. **View the seven shots** opens the Y replay at shot three. The beam aims at site 19, yet the atom moves from 20 to 11. Use the arrows to compare placements or play the film with English captions.
+C1 requires sites **1, 3, 5 and 9** on a periodic 3 × 2 sheet. All four controllers faced the same 200 distinct starts and seed sequence. Each start was three exchanges from the goal. The budget was 18 shots and 32 exposure units.
 
-The site shows three simulation studies. Moving the Y by one bond changed the starting distribution and raised a planner’s completion rate from 78.53% to 88.05%. The **Transfer** chapter examines the learned policy across shapes. **Beam timing** shows the corrected, separate physical-rate comparison. The website reports those studies in context. The runnable submission below covers the graph policy on C1.
+| Controller | Exact builds | Accuracy | Damage | Exposure | Shots |
+|:---|---:|---:|---:|---:|---:|
+| Graph Double DQN, 7103 | 3,541 (88.53%) | 95.06% | 370 (9.25%) | 9.94 | 6.04 |
+| Dose-aware | 3,531 (88.28%) | 95.99% | 469 (11.73%) | 7.87 | 3.87 |
+| Greedy | 2,673 (66.83%) | 86.78% | 771 (19.28%) | 9.35 | 9.35 |
+| Random | 28 (0.70%) | 29.64% | 2,355 (58.88%) | 21.37 | 10.81 |
 
-## Compare the submitted agent with the baselines
+Accuracy measures the share of target sites filled at the end. Exact completion requires all four. Exposure and shots are means over all attempts, including failures. [Recount all 16,000 runs](scripts/c1.py) or inspect the [unrounded results](evaluation/c1.csv).
 
-Extract [fabrication.zip](submission/fabrication.zip) and open `report.html` offline. In episode 5 the learned agent completes C1 in three shots while the dose-aware controller damages the sheet. In episode 4 the learned agent damages the sheet and the baseline succeeds.
+The graph policy alone succeeded 229 times and dose-aware alone succeeded 219 times. The 95% paired bootstrap interval for the completion difference spans **−0.80 to +1.28 percentage points**. The evidence for lower damage is stronger, with an interval of **−3.48 to −1.48 points**. Dose-aware used fewer shots and achieved higher mean accuracy. [Paired comparisons](research/tables/paired.csv)
 
-All four controllers faced the same 4,000 fresh scenarios with 200 distinct starts. C1 requires silicon at sites 1, 3, 5 and 9 on a 3 × 2 sheet. Each trial starts three exchanges from the target and allows 18 shots and 32 synthetic exposure units. Accuracy credits individual sites. Completion requires all four.
+How the policy learned
+----------------------
 
-| Controller | Exact builds | Mean accuracy | Damage | Mean exposure | Mean shots |
-|---|---:|---:|---:|---:|---:|
-| Graph Double DQN · 7103 | 88.53% | 95.06% | 9.25% | 9.94 | 6.04 |
-| Dose-aware | 88.28% | 95.99% | 11.73% | 7.87 | 3.87 |
-| Greedy | 66.83% | 86.78% | 19.28% | 9.35 | 9.35 |
-| Random | 0.70% | 29.64% | 58.88% | 21.37 | 10.81 |
+The [trainer](research/original/atomfab/hackathon/experiment7/train.py) uses 8,192 hybrid AtomFab Gym transitions per fit across 50 four-site designs. Over 2,048 masked Double DQN updates, the network learns to score legal combinations of atom, neighboring carbon and exposure. The reward adds 1 for completion and 0.20 per unit of progress. Damage costs 1 and each exposure unit costs 0.015.
 
-I chose seed 7103 as the demonstration before testing. Across five independently trained networks, mean completion was 84.10% on C1 and 53.35% on C2. The submitted network reached only 30.83% on C2. Performance depends on where the target lies relative to sensitive sites. A planner tailored to C1 reached 93.03%.
+On four validation targets across five fits, adding progress and costs to the success-only reward changed damage from 15.75% to 8.50% and completion from 75.20% to 76.75%. [Reward comparison](research/tables/validation.csv)
 
-## Training and reward
+**One fit does not describe transfer.** The predeclared demonstration fit, 7103, completed only 30.83% on C2. Across five fits, completion averaged 84.10% on C1 and 53.35% on C2. A planner tailored to C1 reached 93.03%. The [eight studies](research/README.md) include a shifted Y and a corrected physical pulse experiment. Only the latter reports beam time in seconds. All results are simulations.
 
-The network scores legal combinations of silicon atom, neighboring carbon and exposure. It uses local graph features, the target and the remaining budget. Training used 8,192 hybrid AtomFab Gym transitions across 50 four-site designs and 2,048 masked Double DQN updates. The C1 evaluation seed was `7342332798894398940`.
+Try the replay
+--------------
 
-The reward adds 1 for completion and 0.20 per unit of progress toward the target. It subtracts 1 for damage and 0.015 per exposure unit. Across four separate validation targets and five fits, adding these terms to the success-only reward reduced damage from 15.75% to 8.50%. Completion changed from 75.20% to 76.75%. All results describe simulations.
-
-## Run the submitted model
-
-Use Python 3.11 in a fresh environment. From the repository root, install [AtomFab Gym 0.6.3](https://github.com/glorenz1/atomfab-gym/tree/28e3492c5cb6b50b943d418387cbcced1f6af98b), extract the archive and run the verifier.
+1. Download this revision and open [web/index.html](web/index.html) locally in Chrome or Edge. Choose **Replay C1** and switch controllers. For all 4,000 scenarios, extract [fabrication.zip](submission/fabrication.zip) and open `report.html`.
+2. In a fresh Python 3.11 environment, follow the [installation notes](submission/README.md). From the repository root, run the commands below to check the package, recount the data and run the live hybrid sample and notebook.
 
 ```sh
-python -m pip install "atomfab-gym[physics] @ git+https://github.com/glorenz1/atomfab-gym.git@28e3492c5cb6b50b943d418387cbcced1f6af98b" numpy==2.4.6 scipy==1.17.1 gymnasium==1.4.0 ase==3.30.0
-python -m zipfile -e submission/fabrication.zip submission/fabrication
-python submission/fabrication/fabrication_policy.py
+python -m pip install -r submission/requirements.txt
+python scripts/build_zip.py --check
+python scripts/c1.py
+python scripts/check_replay.py --live --notebook
 ```
 
-The verifier checks all paired records and replays the first five scenarios with each controller on CPU. Add `--all` for all 16,000 trajectories. The archive contains the policy and reward code, one trained checkpoint, training settings, target, evaluation plan, recorded episodes and offline viewer.
+[Policy source](submission/source/policy.py) / [Evidence guide](evaluation/README.md) / [Model card](research/MODEL_CARD.md) / [Reproduction](research/REPRODUCE.md) / [Challenge](challenge.md)
 
-For the [notebook](submission/OBO.ipynb), install JupyterLab with `python -m pip install jupyterlab` in the same environment and run `python -m jupyter lab submission/OBO.ipynb`. Choose **Run All Cells** to replay two contrasting episodes and recalculate the comparison.
-
-## Credits
-
-I used Gregory Lorenz’s [AtomFab Gym and challenge starter](https://github.com/glorenz1/atomfab-gym/tree/28e3492c5cb6b50b943d418387cbcced1f6af98b/hackathon). Valency MCP supported the literature review. Codex assisted with implementation, verification, writing and production. Narration uses Software Mansion AI Labs’ [Reverb-TTS](https://huggingface.co/software-mansion/Reverb-TTS).
-
-[MIT license](LICENSE). The site includes license notices for its libraries and fonts. Design review used Unslop by [Damir Sokolovsky](https://x.com/heydamir) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Elias Lehner, TU Wien. Built with Gregory Lorenz’s AtomFab Gym. [Valency MCP](research/valency.md) supported the literature search. Codex assisted with implementation, analysis, verification, writing and production. Narration uses hexgrad/Kokoro-82M. [MIT license](LICENSE) / [Credits and prior work](THIRD_PARTY_NOTICES.md)

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the commit used for evaluation."
+title: "One Bond Over: Silicon placement in simulated graphene"
+type: software
+authors:
+  - family-names: Lehner
+    given-names: Elias
+    affiliation: TU Wien
+repository-code: "https://github.com/eliaslehner/OBO"
+license: MIT
+keywords:
+  - reinforcement learning
+  - atomic fabrication
+  - graphene
+  - microscopy
