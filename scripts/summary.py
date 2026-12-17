@@ -85,5 +85,5 @@ with tempfile.TemporaryDirectory() as work, sync_playwright() as pw:
         "fs=>fs.map(f=>f.getBoundingClientRect().top-f.previousElementSibling.getBoundingClientRect().bottom)")
     print("Gaps before footers (CSS pixels)",gaps)
     assert min(gaps)>8
-    page.pdf(path=root / "web/AtomFab-Hackathon-Summary.pdf", print_background=True, prefer_css_page_size=True)
+    page.pdf(path=root / "submission/AtomFab-Hackathon-Summary.pdf", print_background=True, prefer_css_page_size=True)
     browser.close()

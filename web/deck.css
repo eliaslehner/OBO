@@ -13,7 +13,7 @@
   --enter: cubic-bezier(.2,0,0,1);
   --fast: 160ms;
   --medium: 360ms;
-  --scene: 520ms;
+  --scene: 220ms;
   background: var(--bg);
   color: var(--paper);
   font: 400 clamp(15px,1.12vw,20px)/1.5 Geist,sans-serif;
@@ -48,7 +48,7 @@ header,footer,.head-tools,nav,.legend,.actions,.transport,.modal-title,.select {
 header,footer { position:relative; z-index:1; justify-content:space-between; gap:1.6rem; font-size:.94rem }
 header { min-height:var(--mast); border-bottom:1px solid var(--line) }
 .identity { font-weight:550; font-size:1.34rem; letter-spacing:-.05em; color:var(--paper) }
-header nav { position:absolute; inset:0 auto 0 50%; transform:translateX(-50%); gap:clamp(1rem,2.4vw,3rem) }
+header nav { align-self:stretch; gap:clamp(1rem,2.4vw,3rem) }
 nav a { height:100%; position:relative; color:var(--muted); white-space:nowrap; letter-spacing:-.01em }
 nav a[aria-current] { color:var(--paper) }
 header nav a::after { content:""; position:absolute; height:2px; inset:auto 0 -1px; background:var(--hot); transform:scaleX(0); transition:transform var(--medium) var(--enter) }
@@ -92,24 +92,23 @@ footer .prev:hover svg { transform:translateX(-4px) }
 h1,h2 { font:400 clamp(3.55rem,min(5.35vw,8.9svh),6.2rem)/1.035 Instrument,"Times New Roman",serif; letter-spacing:-.025em; overflow-wrap:anywhere; text-wrap:balance }
 .cover h1 { font-size:clamp(4.9rem,min(8.7vw,15.7svh),9.25rem); line-height:.99; letter-spacing:-.035em; max-width:4.7em }
 .intro { font-size:1.14rem; line-height:1.54; color:var(--copy); text-wrap:pretty; font-weight:380; letter-spacing:-.012em; max-width:42ch; margin-top:1.7rem }
-.narrated .intro { min-height:3lh }
+.narrated .intro, .paired .intro { min-height:3lh }
 .cover .intro { font-size:1.23rem; max-width:min(42ch,36vw); margin-top:2rem }
 .actions { gap:2.1rem; margin-top:2.35rem; flex-wrap:wrap }
 .cta { min-height:3.35rem; background:var(--paper); color:var(--bg); padding:0 1.4rem; gap:1.2rem; font-weight:550; font-size:.98rem; letter-spacing:-.02em; border-radius:.55rem }
-.cta:enabled:hover { background:#fff; color:#090909 }
+.cta:hover { background:#fff; color:#090909 }
 .watch { gap:.66rem; font-size:.96rem; min-height:44px; border-radius:4px }
 .watch:hover { color:var(--hot) }
 .watch svg { width:.9rem; height:.9rem }
 .watch small { color:var(--muted); font-weight:400; font-size:.83em; font-family:PlexMono,monospace }
 /* Chapters share one navigation surface. Each study has its own figure and controls. */
-[data-slot=tabs] {
+.slide {
   display:grid; grid-template-columns: minmax(0,39fr) minmax(0,58fr); grid-template-rows:1fr auto auto 1fr;
   column-gap:3%; align-items:center; padding:2rem 0 2rem 2.2vw;
 }
-[data-slot=tabs-list] { grid-area:2/1; display:flex; gap:1.55rem; width:max-content; margin-bottom:2.4rem; border-bottom:1px solid var(--line) }
-[data-slot=tabs-trigger] { border-radius:0; color:var(--muted); font-weight:420; font-size:.91rem; min-height:2.75rem; border-bottom:2px solid transparent; margin-bottom:-1px }
-[data-slot=tabs-trigger][data-state=active] { color:var(--paper); border-color:var(--hot) }
-[data-slot=tabs-content] { display:contents }
+.topics { grid-area:2/1; display:flex; gap:1.55rem; width:max-content; margin-bottom:2.4rem; border-bottom:1px solid var(--line) }
+.topics a { border-radius:0; color:var(--muted); font-weight:420; font-size:.91rem; min-height:2.75rem; border-bottom:2px solid transparent; margin-bottom:-1px }
+.topics a[aria-current] { color:var(--paper); border-color:var(--hot) }
 article { grid-area:3/1; min-width:0 }
 article h1 { animation:arrive var(--scene) var(--enter) both }
 article [aria-live] { animation:arrive var(--scene) 55ms var(--enter) both }
@@ -122,7 +121,7 @@ figure {
 .model { display:block; width:100%; height:min(34vw,51svh,700px); overflow:hidden }
 @media (min-width:901px) {
   /* Reserve room for the C1 controller switch, replay controls, caption and padding. */
-  .select + .model { max-height:max(15rem, 100svh - var(--mast) - var(--foot) - 18rem) }
+  .select + .model { max-height:max(11rem,100svh - var(--mast) - var(--foot) - 16rem) }
 }
 .model text { text-anchor:middle; font:400 25px Geist,sans-serif }
 .model .site-id { fill:white; font:530 25px Geist,sans-serif; text-shadow:0 1px 5px #180800 }
@@ -197,8 +196,8 @@ dd { font-weight:500 }
 .resources small { margin-left:auto; color:var(--muted) }
 .resources a:hover, .resources a:hover svg { color:var(--hot) }
 .resources svg { color:var(--copy) }
-@keyframes arrive { from { transform:translateX(calc(16px * var(--dir))); opacity:0 } }
-@keyframes focus-in { from { opacity:0; transform:translateX(calc(22px * var(--dir))) scale(.985) } }
+@keyframes arrive { from { transform:translateY(4px); opacity:0 } }
+@keyframes focus-in { from { opacity:0; transform:scale(.99) } }
 @keyframes mark { from { opacity:0; stroke-dasharray:1 44 } to { stroke-dasharray:44 44 } }
 @keyframes lock { from { transform:scale(1.13); opacity:0 } }
 @keyframes measure { from { transform:scaleX(0) } }
@@ -210,9 +209,9 @@ dd { font-weight:500 }
   #site { --x:4vw }
   header nav { gap:1.55vw }
   .identity { font-size:1.25rem }
-  .cover-copy, [data-slot=tabs] { padding-left:1vw }
-  [data-slot=tabs-list] { gap:1rem }
-  [data-slot=tabs-trigger] { font-size:.88rem }
+  .cover-copy, .slide { padding-left:1vw }
+  .topics { gap:1rem }
+  .topics a { font-size:.88rem }
   article h1 { font-size:5.1vw }
   .reading strong { font-size:2.65rem }
   .actions { gap:1.4rem }
@@ -225,8 +224,8 @@ dd { font-weight:500 }
 @media (min-width:901px) and (max-height:760px), (min-width:901px) and (min-aspect-ratio:2/1) {
   #site { --mast:66px; --foot:64px }
   .cover { padding:1.6rem 0 }
-  [data-slot=tabs] { padding-block:1.2rem }
-  [data-slot=tabs-list] { margin-bottom:1.6rem }
+  .slide { padding-block:1.2rem }
+  .topics { margin-bottom:1.6rem }
   .intro, .reading, dl { margin-top:1.2rem }
   .cover .intro,.actions { margin-top:1.65rem }
   figure { gap:.8rem }
@@ -253,8 +252,8 @@ dd { font-weight:500 }
   .cover h1 { font-size:clamp(4.5rem,min(13.5vw,10svh),7rem); line-height:.97 }
   .cover .intro, .intro { max-width:48ch; font-size:1.1rem; margin-top:1.25rem }
   .actions { margin-top:1.5rem }
-  [data-slot=tabs] { display:flex; flex-direction:column; justify-content:center; row-gap:1.5rem; padding:1.2rem 0 1.8rem; align-items:stretch }
-  [data-slot=tabs-list] { margin:0; max-width:100%; gap:1.55rem }
+  .slide { display:flex; flex-direction:column; justify-content:center; row-gap:1.5rem; padding:1.2rem 0 1.8rem; align-items:stretch }
+  .topics { margin:0; max-width:100%; gap:1.55rem }
   article h1 { font-size:clamp(3.2rem,7.5vw,4.85rem); line-height:1 }
   article .intro { margin-top:1rem }
   dl { display:flex; gap:1.5rem; margin-top:1rem; max-width:none }
@@ -288,15 +287,16 @@ dd { font-weight:500 }
   .legend .label-toggle { width:1.7rem; height:1.7rem }
   .byline { flex-direction:column; align-items:flex-start; gap:.1rem; font-size:.84rem }
   .byline span { font-size:.9em }
-  .chapter footer { flex-wrap:wrap; row-gap:0; padding-block:.35rem }
-  .provenance { position:static; transform:none; order:1; width:100%; justify-content:center; padding-bottom:.4rem }
+  .chapter .fullscreen { display:none }
+  .provenance { position:static; transform:none; font-size:.8rem; white-space:nowrap; margin:0 auto }
+  .next { margin-left:0 }
   .home .fullscreen { display:none }
   footer a { font-size:.94rem; gap:.55rem }
-  [data-slot=tabs] { row-gap:1rem; padding-block:.7rem 1rem }
+  .slide { row-gap:1rem; padding-block:.7rem 1rem }
   .placement { font-size:.86rem; margin-top:.9rem }
   .placement th,.placement td { padding-block:.45rem }
-  [data-slot=tabs-list] { gap:1.1rem }
-  [data-slot=tabs-trigger] { font-size:.88rem }
+  .topics { gap:1.1rem }
+  .topics a { font-size:.88rem }
   [data-slot=dialog-content] { padding:1.2rem }
   .transport { width:100%; gap:.22rem }
   .transport output, figcaption { font-size:.81rem }
@@ -309,8 +309,8 @@ dd { font-weight:500 }
   .outcome-key span { font-size:.75rem; gap:.25rem }
   .outcome-key i { width:6px; height:6px }
   figure { gap:.6rem }
-  .model { width:106%; max-width:100vw }
-  .model .site-id { font-size:27px }
+  .model { width:100% }
+  .model .site-id { font-size:30px }
   .curve text { font-size:28px }
 }
 @media (max-width:365px) {
@@ -319,8 +319,8 @@ dd { font-weight:500 }
   .legend { gap:.52rem; font-size:.74rem }
   .actions { gap:1rem }
   .cta { padding-inline:.9rem }
-  [data-slot=tabs-list] { gap:.88rem }
-  [data-slot=tabs-trigger], .select button { font-size:.8rem }
+  .topics { gap:.88rem }
+  .topics a, .select button { font-size:.8rem }
   .reading span { font-size:.82rem }
   .placement { font-size:.8rem }
   .outcome-key span { font-size:.67rem }
@@ -343,4 +343,124 @@ dd { font-weight:500 }
 @media (max-width:600px) {
   .results { font-size:clamp(.65rem,2.9vw,.86rem) }
   .results td,.results th { padding:.65rem .12rem }
+}
+
+main:focus { outline:none }
+.slide > .eyebrow { grid-area:2/1; margin-bottom:1.55rem }
+.eyebrow { font:400 .82rem/1.45 PlexMono,monospace; color:var(--hot); letter-spacing:.045em; text-transform:uppercase }
+.cover .eyebrow { margin-bottom:1.5rem }
+.chart h2 { font-size:2.2rem; align-self:flex-start }
+.study-links { flex-wrap:wrap; gap:.3rem 1.4rem; margin-top:.4rem }
+.study-links a { min-height:2.25rem; color:var(--hot) }
+.resources a { min-width:0 }
+.resources a span { min-width:0; overflow-wrap:anywhere }
+.results tbody tr:first-child th { color:inherit }
+.results + figcaption { max-width:46ch }
+.chapter footer { position:sticky; bottom:0; background:var(--bg); padding-bottom:env(safe-area-inset-bottom) }
+.chapter footer a { white-space:nowrap }
+.slide .topics { flex-wrap:wrap; row-gap:0 }
+.slide .topics a { height:auto }
+@media (min-width:901px) {
+  .slide .paired h1 { font-size:clamp(3rem,min(5vw,8.5svh),6.2rem) }
+  .paired .intro { min-height:3.1lh }
+  .slide:has(.paired) { padding-block:1rem }
+}
+@media (max-width:900px) {
+  .slide > .eyebrow { margin:0 }
+  .slide { min-width:0; gap:1rem }
+  .chapter .slide { padding-block:1.25rem }
+  .slide article h1 { font-size:clamp(2.4rem,7.3vw,4rem) }
+  .slide .intro { max-width:54ch }
+  .slide figure { margin-block:0 }
+  .slide article + figure:not(:has(.model)) { margin-top:1.75rem }
+  .select + .model { max-height:min(37svh,360px) }
+  .chapter footer { min-height:3.7rem }
+  .cover { padding-top:0 }
+  .cover-art { order:1; height:min(63vw,32svh) }
+  .cover .eyebrow { margin-bottom:.75rem }
+  .cover-copy { padding-top:1.2rem }
+}
+@media (max-width:600px) {
+  .cover h1 { font-size:clamp(3.75rem,16.7vw,5.75rem) }
+  .cover { padding-bottom:0 }
+  .eyebrow { font-size:clamp(.65rem,2.6vw,.8rem); letter-spacing:.025em }
+  .slide { gap:.7rem }
+  .chapter .slide { padding-block:1rem }
+  .slide .intro { margin-top:.7rem; font-size:1rem; line-height:1.4 }
+  .slide article h1 { font-size:clamp(2.35rem,10vw,3.2rem) }
+  .paired h1 br { display:none }
+  .paired .intro { min-height:4.2rem }
+  .slide dl { margin-top:.8rem }
+  .slide dl div { flex-direction:row; gap:.45rem; font-size:.87rem }
+  .select + .model { max-height:min(30svh,65vw) }
+  .legend { flex-wrap:wrap; row-gap:.25rem }
+  .rates-list { gap:1.1rem }
+  .chapter footer { gap:.3rem }
+  .results td,.results th { padding-inline:.05rem }
+  .chart h2 { font-size:1.8rem }
+}
+@media (max-width:380px), (max-height:720px) and (max-width:600px) {
+  #site { --mast:52px }
+  .chapter .slide { padding-block:.65rem; gap:.5rem }
+  .slide article h1 { font-size:2.1rem }
+  .slide dl,.slide article .intro { margin-top:.45rem }
+  .slide .intro { font-size:.94rem }
+  .slide dl { gap:1rem }
+  .slide article + figure:not(:has(.model)) { margin-top:.5rem }
+  .chart { gap:1rem }
+  .cover .intro, .actions { margin-top:1rem }
+  .cover-art { margin-top:.5rem; height:min(60vw,30svh) }
+  .paired + figure { gap:.35rem }
+  .paired + figure figcaption { display:none }
+  .select + .model { max-height:29svh }
+  .chapter footer { min-height:3.25rem }
+  .chapter footer a { gap:.3rem; font-size:.88rem }
+  .provenance { font-size:.72rem }
+}
+@media (max-width:365px) and (max-height:620px) {
+  .slide .intro { font-size:.9rem }
+  .paired .intro { min-height:3lh }
+  .cover-art { height:25svh }
+  .rates-list { gap:.8rem }
+  .chart { gap:.8rem }
+  .slide .reading { margin-top:.6rem }
+  .slide article + figure:not(:has(.model)) { margin-top:0 }
+  .slide .track { height:.55rem }
+  .slide .rate-label { margin-bottom:.4rem }
+  .slide .chart h2 { font-size:1.55rem }
+  .slide .chart p { font-size:.8rem }
+  .slide .rate-label, .slide .rate-label b { font-size:.95rem; line-height:1.25 }
+  .slide .results { margin-top:.4rem }
+  .slide .rates-list { gap:.64rem }
+}
+@media (min-width:660px) and (max-height:510px) and (orientation:landscape) {
+  :root { font-size:13px }
+  #site { --mast:44px; --foot:42px; --x:3vw }
+  .cover { flex-direction:row; align-items:center; padding:0; gap:1rem }
+  .cover-copy { width:52%; padding:0 }
+  .cover-art { width:48%; height:68svh; margin:0 }
+  .cover h1 { font-size:3.75rem }
+  .cover .intro,.slide .intro { font-size:1rem; margin-top:.6rem; line-height:1.35 }
+  .actions { margin-top:.6rem }
+  .chapter .slide { display:grid; grid-template-columns:42% 55%; gap:0 3%; padding-block:.45rem }
+  .slide article h1 { font-size:2.6rem }
+  .slide > .eyebrow { margin-bottom:.5rem }
+  .slide article + figure:not(:has(.model)) { margin-top:0 }
+  .slide figure,.slide .chart { gap:.5rem }
+  .slide figure figcaption,.slide .chart h2 { display:none }
+  .slide .model { height:39svh }
+  .slide .select button { min-height:2rem }
+  .slide .rates-list { gap:.7rem }
+  .slide .rate-label { margin-bottom:.3rem; font-size:1rem }
+  .slide .rate-label b { font-size:1rem }
+  .slide .legend { gap:.8rem }
+  .slide .results { font-size:.85rem }
+  .slide .reading { margin-top:.8rem }
+  .chapter footer { min-height:var(--foot) }
+}
+@media (max-height:560px) {
+  [data-slot=dialog-content].film { padding:1rem }
+  .film .modal-title h2 { font-size:1.7rem }
+  .film [data-slot=dialog-description] { margin:.25rem 0 }
+  .film video { max-height:calc(93svh - 7rem); margin-top:.5rem }
 }

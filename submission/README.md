@@ -1,5 +1,10 @@
+One Bond Over / Challenge 3.18
+==============================
+
+[Watch the film (1:49)](AtomFab-Overview.mp4) / [English captions](AtomFab-Overview.srt) / [Two-page summary](AtomFab-Hackathon-Summary.pdf) / [Notebook](OBO.ipynb) / [Agent and replays](fabrication.zip) / [Presentation](../web/index.html)
+
 Replay the C1 submission
-========================
+------------------------
 
 Extract [fabrication.zip](fabrication.zip) and open `report.html` offline. Select **policy** in episode 5 and step through aims 22, 1 and 5. Switch to **dose_aware** to see a damage event on its second shot. In episode 4 the baseline succeeds and the network fails. The viewer reads every trajectory from the archive.
 

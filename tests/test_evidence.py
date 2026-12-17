@@ -121,9 +121,9 @@ class PublicationTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(),checksum)
 
     def test_media(self):
-        srt = (ROOT / "web/AtomFab-Overview.srt").read_text(encoding="utf-8")
+        srt = (ROOT / "submission/AtomFab-Overview.srt").read_text(encoding="utf-8")
         bundle = (ROOT / "web/site.js").read_text(encoding="utf-8")
         self.assertIn(srt.strip().replace("\n",r"\n"),bundle)
         self.assertNotIn("Reverb-TTS",bundle)
-        self.assertTrue((ROOT/"web/AtomFab-Overview.mp4").stat().st_size>100_000)
-        self.assertTrue((ROOT/"web/AtomFab-Hackathon-Summary.pdf").read_bytes().startswith(b"%PDF"))
+        self.assertTrue((ROOT/"submission/AtomFab-Overview.mp4").stat().st_size>100_000)
+        self.assertTrue((ROOT/"submission/AtomFab-Hackathon-Summary.pdf").read_bytes().startswith(b"%PDF"))

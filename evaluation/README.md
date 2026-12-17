@@ -33,3 +33,15 @@ Hybrid describes the simulation backend. JAX reported only a CPU in the tested W
 ## Build the illustrations and PDF
 
 In a separate Python 3.11 environment with Chrome, install [the rendering tools](rendering.txt). Run `python scripts/figures.py` and `python scripts/summary.py` from the repository root. The PDF uses the same SVG plates, C1 data and local fonts. Rebuild the offline application in `web` with `npm ci` and `npm run build` after changing captions or data. No running server is required.
+
+## Test the presentation
+
+From the repository root, serve the public checkout with `python -m http.server 8000 --bind 127.0.0.1`. In a second terminal with Chrome and Playwright CLI installed, run
+
+```sh
+playwright-cli -s=obo open http://127.0.0.1:8000/web/index.html --browser=chrome
+playwright-cli -s=obo run-code "$(cat tests/presentation.js)"
+playwright-cli -s=obo close
+```
+
+The check follows the six slides at four sizes, tests both controllers in both episodes, checks the film and captions, and visits each supplementary study.

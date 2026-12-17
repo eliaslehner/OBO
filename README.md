@@ -2,7 +2,7 @@
 
 **Can a graph policy place four silicon atoms on a target it never saw in training?** In simulated graphene, the agent completed **3,541 of 4,000** builds on C1. The dose-aware baseline completed 3,531. The agent damaged 99 fewer sheets, but used 2.08 more synthetic exposure units per attempt.
 
-[Two-minute film](web/AtomFab-Overview.mp4) / [English captions](web/AtomFab-Overview.srt) / [Two-page PDF](web/AtomFab-Hackathon-Summary.pdf) / [Notebook](submission/OBO.ipynb) / [Submission ZIP](submission/fabrication.zip) / [Offline demo](web/index.html)
+[Watch the film (1:49)](submission/AtomFab-Overview.mp4) / [English captions](submission/AtomFab-Overview.srt) / [Two-page PDF](submission/AtomFab-Hackathon-Summary.pdf) / [Notebook](submission/OBO.ipynb) / [Submission ZIP](submission/fabrication.zip) / [Offline demo](web/index.html)
 
 <picture>
   <source media="(max-width: 580px)" srcset="assets/episode-5-mobile.svg">
@@ -41,7 +41,7 @@ On four validation targets across five fits, adding progress and costs to the su
 Try the replay
 --------------
 
-1. Download this revision and open [web/index.html](web/index.html) locally in Chrome or Edge. Choose **Replay C1** and switch controllers. For all 4,000 scenarios, extract [fabrication.zip](submission/fabrication.zip) and open `report.html`.
+1. Download this revision and open [web/index.html](web/index.html) locally in Chrome or Edge. Choose **Replay C1** and switch controllers. Follow the arrows through six slides. Open **Project files** for the supplementary studies. For all 4,000 scenarios, extract [fabrication.zip](submission/fabrication.zip) and open `report.html`.
 2. In a fresh Python 3.11 environment, follow the [installation notes](submission/README.md). From the repository root, run the commands below to check the package, recount the data and run the live hybrid sample and notebook.
 
 ```sh

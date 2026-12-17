@@ -12,6 +12,12 @@ for (const [key,record] of Object.entries(c1.examples)) {
 const percent = v => v.toFixed(2) + "%"
 const {completion:c, damage:d} = data
 const comparisons = {
+  training: [
+    ["Damage", [["Completion reward only",15.75],["Combined reward",8.50,true]], "%",100,
+      "Mean damage rate on four validation targets across five training runs."],
+    ["Completion", [["Completion reward only",75.20],["Combined reward",76.75,true]], "%",100,
+      "Mean completion rate on the same four validation targets. C1 was held out."],
+  ],
   transfer: [
     ["Controllers", [["Per-target planner",84.23],["Dose-aware baseline",77.03],["Graph policy",68.72,true]], "%", 100,
       "Exact completion on two new shapes. All controllers saw the same 4,000 scenarios per shape."],
@@ -88,18 +94,24 @@ function narrative(id, n, option, model) {
     const {filled, event, target} = model
     const path = event ? event.land == null ? "No exchange" : event.from+" → "+event.land : "Initial state"
     if (id==="win" || id==="loss") {
-      const finished = n === model.d.steps.length
-      const title = finished ? event.event==="damage" ? "Sheet damaged." : "Target complete." :
-        n===0 ? "Same start." : event.event==="unintended" ? "Off target." : event.event==="miss" ? "No exchange." : "An exchange."
-      const action = event ? "Aim at "+event.aim+". "+(event.land===null ?
-        event.event==="damage" ? "Damage ends the attempt." : "The atom stays at "+event.from+"." :
-        "Silicon moves from "+event.from+" to "+event.land+".") :
-        "Fill sites 1, 3, 5 and 9 in at most 18 shots and 32 synthetic exposure units."
+      const success = model.d.steps.at(-1).event !== "damage"
+      const title = success ? <>Four sites in <br/><em>three shots.</em></> :
+        <>Damage on <br/><em>shot {model.d.steps.length}.</em></>
+      const start = id==="win" ?
+        (option ? "The baseline fills site 1 first. Its next shot at site 22 damages the sheet." :
+          "Fill all four rings with silicon. The graph policy aims at site 22 first, one bond from the target at 5.") :
+        (option ? "The baseline fills sites 3, 1 and 5 in order. Site 9 is already full." :
+          "This time the graph policy misses site 3 three times. The baseline fills all four rings in three shots.")
+      const action = !event ? start : event.event==="damage" ?
+        "The shot at site "+event.aim+" damages the sheet. The attempt ends here." :
+        event.event==="miss" ? "The beam aims at site "+event.aim+". Silicon stays at "+event.from+"." :
+        event.event==="unintended" ? "The beam aims at site "+event.aim+", but silicon moves from "+event.from+" to "+event.land+"." :
+        "Silicon moves from "+event.from+" to "+event.land+". "+(filled===4 ?
+          "All four rings are full." : event.land===22 ? "It is now one bond from site 5." : "The beam hit its mark.")
       return {
-        title: <>{option ? "Dose-aware" : "Graph policy"}<br/><em>{title}</em></>,
-        body: action,
+        title, body: action,
         extra: <Details rows={[["Sites filled",filled+" of 4"],["Total exposure",(event?.cost ?? 0)+" units"]]}/>,
-        source:"C1 · Episode "+(id==="win"?5:4)+" · "+(option?"Dose-aware":"Fit 7103"),
+        source:"Episode "+(id==="win"?5:4)+" · "+(option?"Dose-aware baseline":"Graph policy, fit 7103"),
       }
     }
     if (id==="y") return {
@@ -130,11 +142,22 @@ function narrative(id, n, option, model) {
     }
   }
 
+  if (id==="training") return {
+    title: <>Learning where<br/><em>to aim.</em></>,
+    body: "A graph network picks the atom, neighboring carbon and dose. The combined reward favors progress and completion and penalizes damage and exposure.",
+    extra: <Reading value="50">training designs in AtomFab Gym, all different from C1</Reading>,
+    source: "Masked Double DQN · 8,192 transitions per fit",
+  }
   if (id==="score") return {
-    title: <>Ten more builds.<br/><em>Less damage.</em></>,
-    body: "The graph policy damaged 370 sheets against 469. Mean exposure rose from 7.87 to 9.94 synthetic units. The small completion difference is inconclusive.",
-    extra: <Reading value="4,000">Paired simulations across 200 distinct starts</Reading>,
-    source: "C1 · 7103 · Mean shots and exposure per attempt",
+    title: <>Ten more builds<br/><em>out of 4,000.</em></>,
+    body: "All four controllers faced the same starts and seeds. The small lead over the dose-aware baseline is inconclusive.",
+    extra: <Reading value="+0.25">percentage points in completion, with a 95% interval from −0.80 to +1.28</Reading>,
+  }
+  if (id==="tradeoff") return {
+    title: <>Less damage,<br/><em>more exposure.</em></>,
+    body: "The graph policy damaged 99 fewer sheets than the baseline, but used 2.08 more exposure units per attempt. These units do not measure real beam time.",
+    extra: <a className="pdf" href="../submission/AtomFab-Hackathon-Summary.pdf" target="_blank" rel="noopener">Read the two-page summary ↗</a>,
+    source: "C1 · Accuracy is mean target occupancy. Units and shots are averages per attempt.",
   }
   if (id==="shifted") return {
     title: option ? <>The shifted Y<br/><em>meets both goals.</em></> : <>The original Y<br/><em>falls short.</em></>,
@@ -175,7 +198,9 @@ function narrative(id, n, option, model) {
   }
 }
 
-export function Study({id,state,update,blocked,evidence}) {
+export function Study({id,blocked,evidence}) {
+  const [state,setState] = useState({})
+  const update = patch => setState(old => ({...old, ...patch}))
   const option = state.option ?? Number(id==="shifted")
   const paired = id==="win" || id==="loss"
   const key = paired ? (option?"dose_aware":"policy")+(id==="win"?5:4) : id
@@ -183,38 +208,35 @@ export function Study({id,state,update,blocked,evidence}) {
   const n = state.n ?? (id==="y" ? 3 : paired ? 0 : max)
   const labels = state.labels ?? true
   const [playing,setPlaying] = useState(false)
-  const [scrubbed,setScrubbed] = useState(false)
   const model = data[key]?.steps || id==="original" ? snapshot(key,n,option) : null
   const view = narrative(id,n,option,model)
   const choose = i => {
+    if (i===option) return
     if (paired) {
       setPlaying(false)
-      setScrubbed(false)
       update({option:i,n:0})
     } else update({option:i})
   }
 
   useEffect(()=>{
-    if (blocked && playing) setScrubbed(true)
     if (blocked || n===max) setPlaying(false)
     if (!playing || blocked || n===max) return
     const handle = setTimeout(()=>update({n:n+1}),id==="dwell"?720:1800)
-    const stop = ()=>{ if (document.hidden) {setScrubbed(true); setPlaying(false)} }
+    const stop = ()=>{ if (document.hidden) {setPlaying(false)} }
     document.addEventListener("visibilitychange", stop)
     return ()=>{ clearTimeout(handle); document.removeEventListener("visibilitychange",stop) }
-  },[n,playing,blocked])
+  },[n,playing,blocked,max,id])
   function play(){
-    if (playing) { setScrubbed(true); setPlaying(false); return }
-    if (n===max || !scrubbed) update({n:0})
+    if (playing) { setPlaying(false); return }
+    if (n===max) update({n:0})
     setPlaying(true)
   }
   function seek(step) {
     setPlaying(false)
-    setScrubbed(true)
     update({n:step})
   }
   return <>
-    <article className={id==="y" || id==="reversal" ? "narrated" : undefined}>
+    <article className={paired ? "paired" : id==="y" || id==="reversal" ? "narrated" : undefined}>
       <h1>{view.title}</h1>
       <div aria-live="polite" aria-atomic="true">
         <p className="intro">{view.body}</p>
@@ -227,16 +249,25 @@ export function Study({id,state,update,blocked,evidence}) {
         <Lattice key={key} {...{id,n,option,model,labels}}/>
         <Legend labels={labels} toggle={()=>update({labels:!labels})} targetOnly={id==="original"}/>
       </>}
-      {id==="score" && <table className="placement results">
+      {id==="score" && <div className="chart rates">
+        <h2>Exact builds</h2>
+        <div className="rates-list">{c1.results.map(([name,count],i)=>
+          <div className={i===0?"emphasis":""} key={name}>
+            <div className="rate-label">{i===0?"Graph policy":name}<b>{Number(count).toLocaleString("en-US")}</b></div>
+            <div className="track"><div style={{width:100*count/4000+"%"}}/></div>
+          </div>)}</div>
+        <p>All four sites filled · 200 distinct starts · Fit 7103</p>
+      </div>}
+      {id==="tradeoff" && <table className="placement results">
         <thead><tr>{["Controller","Builds","Accuracy","Damage","Units","Shots"].map(k=><th key={k}>{k}</th>)}</tr></thead>
-        <tbody>{c1.results.map(row=><tr key={row[0]}>{row.map(v=><td key={v}>{v}</td>)}</tr>)}</tbody>
+        <tbody>{c1.results.map(row=><tr key={row[0]}>{row.map((v,i)=>i===0?<th scope="row" key={i}>{v}</th>:<td key={i}>{v}</td>)}</tr>)}</tbody>
       </table>}
       {id==="focus" && <Focus/>}
       {id==="dwell" && <DwellCurve n={n} seek={seek}/>}
       {id==="shifted" && <Outcomes {...{option,choose}}/>}
       {comparisons[id] && <Rates groups={comparisons[id]} {...{option,choose}}/>}
       {id==="validation" && <section className="archive"><h2>Check the evidence</h2>{evidence}
-        <a className="pdf" href={document.documentElement.dataset.results+"AtomFab-Hackathon-Summary.pdf"} target="_blank" rel="noopener">Read the research summary ↗</a></section>}
+        <a className="pdf" href="../submission/AtomFab-Hackathon-Summary.pdf" target="_blank" rel="noopener">Read the research summary ↗</a></section>}
       {id==="original" && <Select label="Target placement" choices={["Original Y","Shifted Y"]} option={option} onChange={choose}/>}
       {max>0 && <Transport {...{n,max,play,seek,playing}} beam={id==="reversal"} curve={id==="dwell"}/>}
       {view.source && <figcaption>{view.source}</figcaption>}

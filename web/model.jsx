@@ -89,14 +89,16 @@ export function Lattice({id, n, option, model, labels}) {
     const step = d.steps[Math.max(n,from)-1]
     if (step.land == null) return
     // Carbon and silicon swap positions in one exchange. A short arc separates their paths.
+    const moves = []
     for (const [site, origin] of [[step.land,step.from],[step.from,step.land]]) {
       const dx = xy[origin][0]-xy[site][0], dy = xy[origin][1]-xy[site][1]
-      svg.current.querySelector('[data-site="'+site+'"]').animate([
+      moves.push(svg.current.querySelector('[data-site="'+site+'"]').animate([
         {transform:"translate("+dx+"px,"+dy+"px)"},
         {transform:"translate("+(dx*.5-dy*.27)+"px,"+(dy*.5+dx*.27)+"px)"},
         {transform:"translate(0,0)"}
-      ],{duration:480,easing:"cubic-bezier(.4,0,.2,1)"})
+      ],{duration:480,easing:"cubic-bezier(.4,0,.2,1)"}))
     }
+    return () => moves.forEach(move => move.cancel())
   },[n])
 
   function bead(i) {
@@ -117,7 +119,7 @@ export function Lattice({id, n, option, model, labels}) {
   const pos = exchange && xy[event.from], dest = exchange && xy[event.land]
   const desc = "Silicon at sites "+[...sites].join(", ")+". Target sites "+target.join(", ")+"."
     + (event ? " Beam aimed at "+aim+". "+(exchange ? "Silicon moved from "+event.from+" to "+event.land+"." : "No exchange.") : "")
-  return <svg ref={svg} role="img" aria-label={desc} className="model" viewBox="0 0 800 530">
+  return <svg ref={svg} role="img" aria-label={desc} className="model" viewBox={id==="win" || id==="loss" ? "70 45 625 440" : "0 0 800 530"}>
     <Definitions/>
     <g mask="url(#rim)">
       {d.edges.map(([a,b])=><Rod key={a+"-"+b} a={xy[a]} b={xy[b]} lit={sites.has(a)&&sites.has(b)}/>)}

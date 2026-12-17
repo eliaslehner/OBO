@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Shortened the C1 presentation to six slides and the film to 1:49. The [submission folder](submission/README.md) contains the film, English subtitles, summary PDF, notebook and runnable ZIP.
+
 - Exposed the original policy and research code, training buffers, checkpoints and paired evidence. Added a deterministic builder for the original C1 archive.
 - Added CPU replay and notebook checks, a short CUDA reproduction and fast tests.
 - Reworked the guide, two-page summary and film around C1. Added interactive comparisons for episodes 4 and 5, with a separate physical-rate chapter.

@@ -21,162 +21,142 @@ Our agent has never seen this
 target, C1, in training.
 
 6
-00:00:15,600 --> 00:00:17,447
-Two rings are already full.
-
-7
-00:00:17,447 --> 00:00:19,439
-The tricky part is reaching site five.
-
-8
-00:00:19,922 --> 00:00:21,795
+00:00:15,872 --> 00:00:17,745
 It aims at twenty-two.
 
-9
-00:00:21,795 --> 00:00:24,759
+7
+00:00:17,745 --> 00:00:20,709
 Watch the silicon atom trade
 places with that carbon.
 
-10
-00:00:25,242 --> 00:00:28,454
+8
+00:00:21,192 --> 00:00:24,404
 Next, it moves a different atom
 into the ring at site one.
 
-11
-00:00:28,937 --> 00:00:32,003
+9
+00:00:24,887 --> 00:00:27,953
 Now a stronger shot brings
 the first atom home.
 
-12
-00:00:32,003 --> 00:00:34,179
+10
+00:00:27,953 --> 00:00:30,129
 Three shots, four occupied targets.
 
-13
-00:00:34,662 --> 00:00:36,695
+11
+00:00:30,612 --> 00:00:32,645
 Start again with the same seed.
 
-14
-00:00:36,695 --> 00:00:39,412
+12
+00:00:32,645 --> 00:00:35,362
 The dose-aware baseline
 goes for site one first.
 
-15
-00:00:39,895 --> 00:00:42,274
+13
+00:00:35,845 --> 00:00:38,224
 Its second shot damages the sheet.
 
-16
-00:00:42,274 --> 00:00:43,514
+14
+00:00:38,224 --> 00:00:39,464
 That's the end of the run.
 
-17
-00:00:43,997 --> 00:00:45,778
+15
+00:00:39,947 --> 00:00:41,728
 But look at episode four.
 
-18
-00:00:45,778 --> 00:00:49,000
+16
+00:00:41,728 --> 00:00:44,950
 This time, our agent aims at
 one and lands at nineteen.
 
-19
-00:00:49,483 --> 00:00:51,961
+17
+00:00:45,433 --> 00:00:47,911
 It recovers, then misses three times.
 
-20
-00:00:51,961 --> 00:00:53,562
+18
+00:00:47,911 --> 00:00:49,512
 Shot seven causes damage.
 
-21
-00:00:54,044 --> 00:00:56,483
+19
+00:00:49,994 --> 00:00:52,433
 The baseline finishes in three shots.
 
-22
-00:00:56,483 --> 00:00:58,559
+20
+00:00:52,433 --> 00:00:54,509
 So how often does each strategy work?
 
-23
-00:00:59,042 --> 00:01:03,073
+21
+00:00:54,992 --> 00:00:59,023
 First, we trained on fifty other
 designs in the hybrid simulator.
 
-24
-00:01:03,555 --> 00:01:05,857
+22
+00:00:59,505 --> 00:01:01,807
 A graph network scores each legal choice
 
-25
-00:01:05,857 --> 00:01:08,711
+23
+00:01:01,807 --> 00:01:04,661
 of silicon atom, neighboring
 carbon and dose.
 
-26
-00:01:09,194 --> 00:01:11,702
-We used Double DQN.
-
-27
-00:01:11,702 --> 00:01:13,602
-One network picks the next move,
-
-28
-00:01:13,602 --> 00:01:15,804
-and a delayed copy estimates its value.
-
-29
-00:01:16,287 --> 00:01:19,023
+24
+00:01:05,287 --> 00:01:08,023
 The reward favors progress and completion.
 
-30
-00:01:19,023 --> 00:01:21,030
+25
+00:01:08,023 --> 00:01:10,030
 Damage and exposure cost points.
 
-31
-00:01:21,513 --> 00:01:24,766
+26
+00:01:10,513 --> 00:01:13,766
 Then we gave four controllers
 the same 4,000 scenarios.
 
-32
-00:01:25,249 --> 00:01:27,536
+27
+00:01:14,249 --> 00:01:16,536
 Random aim rarely works.
 
-33
-00:01:27,536 --> 00:01:30,444
+28
+00:01:16,536 --> 00:01:19,444
 A greedy controller finishes
 about two thirds of the builds.
 
-34
-00:01:30,927 --> 00:01:34,936
+29
+00:01:19,927 --> 00:01:23,936
 Our agent finished 3,541 builds.
 
-35
-00:01:34,936 --> 00:01:37,161
+30
+00:01:23,936 --> 00:01:26,161
 That's ten more than the
 dose-aware baseline.
 
-36
-00:01:37,644 --> 00:01:39,756
+31
+00:01:26,644 --> 00:01:28,756
 The gap is too small to call a clear win.
 
-37
-00:01:40,239 --> 00:01:42,150
+32
+00:01:29,239 --> 00:01:31,150
 The bigger difference is damage.
 
-38
-00:01:42,150 --> 00:01:44,630
+33
+00:01:31,150 --> 00:01:33,630
 Our agent damaged ninety-nine fewer sheets.
 
-39
-00:01:45,113 --> 00:01:49,489
+34
+00:01:34,113 --> 00:01:38,489
 The cost? Roughly two extra exposure
 units per attempt, and more shots.
 
-40
-00:01:49,972 --> 00:01:52,003
+35
+00:01:38,972 --> 00:01:41,003
 These are synthetic units.
 
-41
-00:01:52,003 --> 00:01:54,141
+36
+00:01:41,003 --> 00:01:43,141
 They don't measure seconds
 under a real beam.
 
-42
-00:01:54,624 --> 00:01:59,320
+37
+00:01:43,624 --> 00:01:48,320
 On this target, the agent traded extra
 exposure for a lower risk of damage.
