@@ -1,0 +1,6 @@
+metric,graph_only,dose_only,both,neither,difference
+complete,229,219,3312,240,0.25
+accuracy_pct,,,,,-0.925
+damaged,157,256,213,3374,-2.475
+exposure,,,,,2.07575
+shots,,,,,2.16925
