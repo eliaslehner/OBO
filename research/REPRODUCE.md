@@ -17,6 +17,12 @@ python research/replay.py
 
 [Live replay](replay.py) rebuilds the two Y policy tables per placement from the original fitted rates, checks table identities, then reruns the first two scenarios for all three controllers on each Y in hybrid mode. The physical checks use the first conservative seed of layout variant zero for every primary policy and voltage setting. These 56 episodes compare complete records, including ordered events and delivered seconds. The C1 challenge verifier has its own [instructions](../submission/README.md).
 
+### Platform limits of the physical replay
+
+The strict experiment 8 comparison uses [Windows x64 records](original/results/experiment8/freeze.json). On macOS arm64 with Python 3.11.15 and the same simulator and numerical library versions, `python research/replay.py` stops at the first dimer's seventh step. The delivered time differs by about 6 microseconds. A separate comparison of all 56 episodes at revision `59d0564` found 26 exact matches and 29 with differences confined to dwell time and electron count.
+
+The remaining case was the dose-aware controller on the conservative chevron (variant 0, seed `67387465252458609`). On the Mac, the two highest scores differed by less than 5 × 10⁻¹¹. The controller chose action 4 and finished in eight steps (40 s). The archived run chose action 22 and finished in five (25 s). All 56 success and damage outcomes agreed. The separate C1 verifier matched all 16,000 live trajectories on this Mac.
+
 ## Rebuild reference policies and run the original tests
 
 Use a new folder for each run. [Preparation](prepare.py) restores inputs in the paths used by the original programs. [Reference generation](references.py) uses the original solvers, compares all 30 table hashes, then checks the reloaded policies. Allow several hundred megabytes of disk space. The models were frozen before the test seeds were drawn.
