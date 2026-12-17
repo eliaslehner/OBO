@@ -120,6 +120,10 @@ figure {
 }
 /* Off-screen atoms in the masked lattice must not intercept taps on the controls. */
 .model { display:block; width:100%; height:min(34vw,51svh,700px); overflow:hidden }
+@media (min-width:901px) {
+  /* Reserve room for the C1 controller switch, replay controls, caption and padding. */
+  .select + .model { max-height:max(15rem, 100svh - var(--mast) - var(--foot) - 18rem) }
+}
 .model text { text-anchor:middle; font:400 25px Geist,sans-serif }
 .model .site-id { fill:white; font:530 25px Geist,sans-serif; text-shadow:0 1px 5px #180800 }
 .reticle { transform-box:fill-box; transform-origin:center; animation:lock var(--medium) var(--enter) both }
