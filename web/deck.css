@@ -270,7 +270,7 @@ dd { font-weight:500 }
   header,footer { gap:.8rem }
   .identity { font-size:1.18rem }
   button.files { font-size:.95rem; gap:.42rem }
-  .cover { padding-top:2.35rem }
+  .cover { padding-block:2.35rem 1.4rem }
   .cover-art { height:clamp(245px,39svh,89vw); margin-top:1rem }
   .cover h1 { font-size:min(18.9vw,6rem) }
   .intro,.cover .intro { font-size:1.02rem; line-height:1.48 }
@@ -323,4 +323,20 @@ dd { font-weight:500 }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important }
+}
+
+.home footer .byline + .byline { color:var(--muted); font-size:.8rem }
+@media (max-width:680px) { .home footer .byline + .byline { display:none } }
+.transcript,.credit { color:var(--copy); font-size:.94rem; margin-top:1rem }
+.transcript summary { cursor:pointer; color:var(--paper) }
+.transcript p { margin:1rem 0; display:flex; gap:1rem; max-width:76ch }
+.transcript time,.credit a { color:var(--hot) }
+.results { border-collapse:collapse; width:100%; font-size:.94rem; font-variant-numeric:tabular-nums }
+.results td,.results th { text-align:right; padding:.9rem .25rem; border-bottom:1px solid var(--line) }
+.results td:first-child,.results th:first-child { text-align:left }
+.results tbody tr:first-child { color:var(--hot) }
+@media (min-width:901px) and (max-width:1120px) { header nav { gap:1vw; font-size:.87rem } }
+@media (max-width:600px) {
+  .results { font-size:clamp(.65rem,2.9vw,.86rem) }
+  .results td,.results th { padding:.65rem .12rem }
 }
