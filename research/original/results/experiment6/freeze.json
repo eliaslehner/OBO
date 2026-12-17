@@ -1,0 +1,122 @@
+{
+  "inputs": {
+    "code": {
+      "__init__": "eeff6bda9d4e88d1c303405bafeeb0b4774c05d3ec15604609ea2a8d8cfee956",
+      "policy": "815d7c1f6924dddab063aa809330b3b6c8a8cd98b66053f7ffbdb415b3751cb8",
+      "run": "bfd712dd69af99d07dbd9de31e85eedc4322a3e00d8be0370edbc21a3825e17d",
+      "analysis": "6bf948582eb76bea65728cfff9be0b7b7c5aa8e27b3ba21725a06810e3e077ba",
+      "bounds": "2f7a045ffe5dc94522f81739fca9d891017aee9e299861891941eaded9c3b711"
+    },
+    "libraries": {
+      "experiment3": "a18dbdf68848a8a608163f59466fc52497ae16776e76e713b202098bd8957203",
+      "experiment4": "352f58323d6d35f2b981312b6ac9732f47c086f5e9b899bbb957c5d9c1725062",
+      "experiment5": "edd85cbccfe5d20e312bde90b17bdfdd5097ba399b2bbcca57bf1e62fb9d1c04",
+      "y_lab": "7504de669ffba2085fb0d6bb0ffb2ac8a70c1659692cb2087cbe97c6316509a5"
+    },
+    "gym": "9cab1d4b3f0ffdf71e40a22eb79fb6263ea8517c744a2d5e2de67d632701566d",
+    "archive": "7b3a5a398742ed20d784d725b15910673137013bd5489f6a070c2ea6e6892e6c",
+    "protocol": "9757cf2295f48d32364476f2b6bdcae3347ec797e6c521e976ace5f45d7d129b",
+    "previous": "2f07ed0c528728192b8f37d0cf4ee6c85fb5580e78a0bb9a495d100d9b68661b",
+    "plans": {
+      "original": "df6b4c3d22ecee0e36e95ed7256ff06fb0085072c645d572c7f372b4ed4a3211",
+      "centered": "162e705cffe5293f2f4d3f2a67a64bee7853f87bb0c6dc46d28f663df46a6227"
+    },
+    "methods": [
+      "risk",
+      "completion",
+      "planner_two"
+    ]
+  },
+  "tables": {
+    "original": {
+      "risk": "4c764ab6b11c869678ed22a5cf55e2721499263e7daf6721267660323d2deec9",
+      "completion": "ba22160208ad18ff797caff12771f2fdef43d374ea28aad6bbcafff1e5c062ef"
+    },
+    "centered": {
+      "risk": "892264d459efba1d0ad7bdff4ca135ed4e0fe810c1a36bac10d09a2f54f97edd",
+      "completion": "88ddfafff4181198c3697b57ca23acf7ada66c0f46dcd5be88b9406423fd572f"
+    }
+  },
+  "software": {
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "atomfab-gym": "0.6.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "gymnasium": "1.4.0",
+    "jax": "0.8.3",
+    "jax-md": "0.2.29",
+    "ase": "3.30.0",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2"
+  },
+  "plans": {
+    "original": {
+      "format": "atomfab-evaluation-plan-v1",
+      "structure": {
+        "name": "Y with sensitive arm",
+        "nx": 3,
+        "ny": 2,
+        "target": [
+          3,
+          11,
+          12,
+          13
+        ],
+        "protected": [
+          6
+        ],
+        "sensitive": [
+          4,
+          11
+        ],
+        "initial": null
+      },
+      "settings": {
+        "displacement": 3,
+        "actions": 18,
+        "exposure": 32,
+        "scenario": "fabrication"
+      },
+      "episodes": 4000,
+      "si_slots": 4,
+      "manual": false,
+      "backend": "hybrid"
+    },
+    "centered": {
+      "format": "atomfab-evaluation-plan-v1",
+      "structure": {
+        "name": "Y with sensitive center",
+        "nx": 3,
+        "ny": 2,
+        "target": [
+          10,
+          11,
+          12,
+          20
+        ],
+        "protected": [
+          6
+        ],
+        "sensitive": [
+          4,
+          11
+        ],
+        "initial": null
+      },
+      "settings": {
+        "displacement": 3,
+        "actions": 18,
+        "exposure": 32,
+        "scenario": "fabrication"
+      },
+      "episodes": 4000,
+      "si_slots": 4,
+      "manual": false,
+      "backend": "hybrid"
+    }
+  },
+  "frozen_utc": "2026-12-15T21:57:35.779963+00:00"
+}

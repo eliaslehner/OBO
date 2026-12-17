@@ -1,0 +1,164 @@
+{
+  "format": "atomfab-adaptive-v1",
+  "frozen_utc": "2026-12-15T21:30:44.368995+00:00",
+  "inputs": {
+    "code": {
+      "__init__": "2c34513f0b22b3b35049ef19a60e7477fecce2d33bbf68c4d54dc93599aece67",
+      "compat": "c5c421b6114b5aaec960d682280b658bb76d971d737d4501101881cb5005b3ac",
+      "design": "591b9a5d45c49a54c86e64b021472b42f0ff495c33d0daf180b2c9c53e7da2e2",
+      "solver": "7b5a1494413b146bb57126a35d951d38f98510d7f062b2f7d03f3132b0a16a8c",
+      "develop": "7f36c7ae6ff7eb5312c8fd48fbc8eae6ffb469d033c4537889a7995132607726",
+      "tables": "343a76223ad660151d24633c432924912818c44cb5f7b74e7cd0b201feae8863",
+      "run": "182b823b0d5d6319047dcfa9ab072b0569bd7d960e9ad49834bea24abc4e514b",
+      "analysis": "eb1b76a8864dbdd876ee176889bd18cada63e29a03127790e3299dea7b297704"
+    },
+    "evidence": {
+      "development.csv": "b133c1bd892977c0891336b39aa299ba3f5d46dc1bcf75cd7d9adc94fb562412",
+      "prices.json": "aceb15ba0560970d9c68bf74c33953567becfa5bb97be3f7afc1b4b324d654d9",
+      "bounds.csv": "196212f121536a32c145c634f92cc0c160e5088a9e7ebd260c3ec5f46fc837f3",
+      "starts.csv": "0291e7888096ea5ae912c2b749ec64db54f19ee968af6fd2a2d9132ddc141764",
+      "tables.json": "74751f5c58200fb3de7d4ae92c72ab5a9b157c08f03db8162917c5e23b6967d1"
+    },
+    "protocol": "97314ac85e28673e080ee84e1bbc41890810ea9840f2ca46d3f6cab30df9bc03",
+    "previous": {
+      "experiment3": "67fff4f3e442223796ce2ac95a4af65406441021c12cd4025664871b9c806454",
+      "experiment4": "f19d3bc4dd2cd30ec80e42ff9acc3823e549a2c7c1c8bf43593d8ac8800fc28e"
+    },
+    "archived": "7b3a5a398742ed20d784d725b15910673137013bd5489f6a070c2ea6e6892e6c",
+    "calibrations": "257269c7e7469b2d82a59d2b9687940b308ca66c359e2993f2b0959b51f37f93",
+    "simulator": "9cab1d4b3f0ffdf71e40a22eb79fb6263ea8517c744a2d5e2de67d632701566d",
+    "dependencies": {
+      "experiment3": "a18dbdf68848a8a608163f59466fc52497ae16776e76e713b202098bd8957203",
+      "experiment4": "352f58323d6d35f2b981312b6ac9732f47c086f5e9b899bbb957c5d9c1725062",
+      "y_lab": "7504de669ffba2085fb0d6bb0ffb2ac8a70c1659692cb2087cbe97c6316509a5"
+    }
+  },
+  "plan": {
+    "format": "atomfab-evaluation-plan-v1",
+    "structure": {
+      "name": "Y with sensitive arm",
+      "nx": 3,
+      "ny": 2,
+      "target": [
+        3,
+        11,
+        12,
+        13
+      ],
+      "protected": [
+        6
+      ],
+      "sensitive": [
+        4,
+        11
+      ],
+      "initial": null
+    },
+    "settings": {
+      "displacement": 3,
+      "actions": 18,
+      "exposure": 32,
+      "scenario": "fabrication"
+    },
+    "episodes": 800,
+    "si_slots": 4,
+    "manual": false,
+    "backend": "hybrid"
+  },
+  "plan_sha256": "49adc1c5c812cd186848ea02d285f1c668c052ad23b0cb0fbe7eb5fe42967eb1",
+  "factors": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "groups": {
+    "adaptive": [
+      "adaptive-1",
+      "adaptive-2",
+      "adaptive-3",
+      "adaptive-4",
+      "adaptive-5"
+    ],
+    "exp4": [
+      "exp4-1",
+      "exp4-2",
+      "exp4-3",
+      "exp4-4",
+      "exp4-5"
+    ],
+    "uniform": [
+      "uniform-1",
+      "uniform-2",
+      "uniform-3",
+      "uniform-4",
+      "uniform-5"
+    ],
+    "free": [
+      "free-1",
+      "free-2",
+      "free-3",
+      "free-4",
+      "free-5"
+    ],
+    "exp3": [
+      "exp3-401",
+      "exp3-503",
+      "exp3-601",
+      "exp3-701",
+      "exp3-809"
+    ],
+    "planner_two": [
+      "planner_two"
+    ],
+    "planner": [
+      "planner"
+    ]
+  },
+  "excluded": [
+    17,
+    29,
+    41,
+    71,
+    72,
+    101,
+    211,
+    307,
+    401,
+    503,
+    601,
+    701,
+    809,
+    9182,
+    49182,
+    517903,
+    845319,
+    2601215,
+    3615101,
+    16800117,
+    42681357,
+    74206123,
+    464963930,
+    563055469,
+    657860969,
+    1076589102,
+    1218144429,
+    1781519868
+  ],
+  "software": {
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "atomfab-gym": "0.6.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "gymnasium": "1.4.0",
+    "jax": "0.8.3",
+    "jax-md": "0.2.29",
+    "ase": "3.30.0",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2"
+  }
+}

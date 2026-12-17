@@ -1,0 +1,169 @@
+{
+  "seed": 7103,
+  "updates": 128,
+  "batch": 256,
+  "python": "3.11.15",
+  "numpy": "2.4.6",
+  "cupy": "14.2.0",
+  "cuda_runtime": 12090,
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "nvidia_smi": {
+    "samples": 97,
+    "peak_utilization_percent": 37,
+    "peak_memory_MiB": 2399,
+    "scope": "whole device"
+  },
+  "buffer_sha256": "d489ab2c64cd57d94709ec2c6609afa0dc4d18a4cfe8064b077b456a70bb6e57",
+  "trainer_sha256": "1e71862cce108c167c7216764593c7e8a0219a8c6a60307f93c392e003e2924d",
+  "tensors": {
+    "x": [
+      {
+        "shape": [
+          8192,
+          48
+        ],
+        "dtype": "float32",
+        "device": 0
+      }
+    ],
+    "nxt": [
+      {
+        "shape": [
+          8192,
+          36,
+          48
+        ],
+        "dtype": "float32",
+        "device": 0
+      }
+    ],
+    "mask": [
+      {
+        "shape": [
+          8192,
+          36
+        ],
+        "dtype": "bool",
+        "device": 0
+      }
+    ],
+    "current": [
+      {
+        "shape": [
+          6,
+          256,
+          48
+        ],
+        "dtype": "float32",
+        "device": 0
+      }
+    ],
+    "params": [
+      {
+        "shape": [
+          6,
+          48,
+          32
+        ],
+        "dtype": "float32",
+        "device": 0
+      },
+      {
+        "shape": [
+          6,
+          32,
+          32
+        ],
+        "dtype": "float32",
+        "device": 0
+      },
+      {
+        "shape": [
+          6,
+          32,
+          1
+        ],
+        "dtype": "float32",
+        "device": 0
+      }
+    ],
+    "target": [
+      {
+        "shape": [
+          6,
+          48,
+          32
+        ],
+        "dtype": "float32",
+        "device": 0
+      },
+      {
+        "shape": [
+          6,
+          32,
+          32
+        ],
+        "dtype": "float32",
+        "device": 0
+      },
+      {
+        "shape": [
+          6,
+          32,
+          1
+        ],
+        "dtype": "float32",
+        "device": 0
+      }
+    ],
+    "q": [
+      {
+        "shape": [
+          6,
+          256,
+          1
+        ],
+        "dtype": "float32",
+        "device": 0
+      }
+    ],
+    "grads": [
+      {
+        "shape": [
+          6,
+          48,
+          32
+        ],
+        "dtype": "float32",
+        "device": 0
+      },
+      {
+        "shape": [
+          6,
+          32,
+          32
+        ],
+        "dtype": "float32",
+        "device": 0
+      },
+      {
+        "shape": [
+          6,
+          32,
+          1
+        ],
+        "dtype": "float32",
+        "device": 0
+      }
+    ]
+  },
+  "checkpoints_sha256": {
+    "blind-7103-128.npz": "1e55154f5df4ecece8211ce8301825bf2d4475753d4d201eb76d0a408f3016ac",
+    "combined-7103-128.npz": "d680002b4f8a4ed3452d31d88f7df016953275c5c2d25c4e6e29a5080c5497da",
+    "damage-7103-128.npz": "0e0cc9e80312c09681660217e75c17100510fdb3209623d66c206016a3ca032b",
+    "distance-7103-128.npz": "34bc3ee0f4c3ab30514e7f5cbfc49ca15db38dfe059ea2bcb06e55f45b126ac3",
+    "dose-7103-128.npz": "f5eaecc6d6207d06ba971c1c252fdc7386477908def94ef8191b122bba1bb331",
+    "sparse-7103-128.npz": "006d9bcb316d2e31287a8400b0dd8b66daeadc297d55fa8003c8c9923f4c8cb8"
+  },
+  "matches_archived_hashes": true
+}

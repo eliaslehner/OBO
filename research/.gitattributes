@@ -1,0 +1,7 @@
+# Preserve the Windows byte hashes in freeze.json even in a source archive.
+original/** -text whitespace=cr-at-eol
+*.npz binary
+*.gz binary
+*.zip binary
+SHA256SUMS text eol=lf
+tables/*.csv text eol=lf

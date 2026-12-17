@@ -1,0 +1,91 @@
+{
+  "inputs": {
+    "PROTOCOL.md": "24c99bf7d9ed5ad09f8cb2722c298eea12ec8c5d8e6bca5f1c6cfcabd67cbd7c",
+    "__init__.py": "9a5828204c1a0deae916b7b1f336c868eb7d56b68f8ebd5e2be10d4d12508b74",
+    "policy.py": "6478bac0b49eb5aea1fbc37d8454e5e1bdfe8d3c8b0a1cd8a389cd49b7e7a714",
+    "episodes.py": "41d72aedd486ec7081a9efe8c84eeca7ae539c241580fcdb749ca994ab5d21bb",
+    "train.py": "8cad1084a3b713457e17130a0bd69359153b529ff23051a5cc38d9200db3ab76"
+  },
+  "models": {
+    "8101": {
+      "selected": 600,
+      "history": [
+        {
+          "updates": 600,
+          "mse": 0.0547010346634003,
+          "validation_reward": 0.3430253465823177
+        },
+        {
+          "updates": 1200,
+          "mse": 0.05950110303160424,
+          "validation_reward": -0.0720129848384047
+        }
+      ]
+    },
+    "8209": {
+      "selected": 1200,
+      "history": [
+        {
+          "updates": 600,
+          "mse": 0.0480774187669158,
+          "validation_reward": -0.1288117409607881
+        },
+        {
+          "updates": 1200,
+          "mse": 0.05517243810541307,
+          "validation_reward": -0.04841143761863395
+        }
+      ]
+    },
+    "8311": {
+      "selected": 600,
+      "history": [
+        {
+          "updates": 600,
+          "mse": 0.03829651808754231,
+          "validation_reward": 0.16279376342093144
+        },
+        {
+          "updates": 1200,
+          "mse": 0.04056007708034789,
+          "validation_reward": 0.13676028384834205
+        }
+      ]
+    },
+    "8419": {
+      "selected": 600,
+      "history": [
+        {
+          "updates": 600,
+          "mse": 0.04079788190235074,
+          "validation_reward": 0.447811783882216
+        },
+        {
+          "updates": 1200,
+          "mse": 0.043477255126927045,
+          "validation_reward": -0.12486634948903164
+        }
+      ]
+    },
+    "8521": {
+      "selected": 600,
+      "history": [
+        {
+          "updates": 600,
+          "mse": 0.04868913383067896,
+          "validation_reward": 0.0949305541085392
+        },
+        {
+          "updates": 1200,
+          "mse": 0.05148851347155869,
+          "validation_reward": -0.11566325044024693
+        }
+      ]
+    }
+  },
+  "prior": "nominal",
+  "validation": {
+    "conservative": 0.5021182017865455,
+    "nominal": 0.6959865694234835
+  }
+}

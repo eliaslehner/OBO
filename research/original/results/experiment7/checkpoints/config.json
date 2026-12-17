@@ -1,0 +1,31 @@
+{
+  "device": "NVIDIA GeForce RTX 5080",
+  "cupy": "14.2.0",
+  "started": "2026-12-16T01:22:31.548259+00:00",
+  "seeds": [
+    7103,
+    7207,
+    7307,
+    7411,
+    7517
+  ],
+  "milestones": [
+    0,
+    128,
+    512,
+    1024,
+    1536,
+    2048
+  ],
+  "batch": 256,
+  "target_period": 64,
+  "gamma": 0.97,
+  "variants": [
+    "sparse",
+    "distance",
+    "damage",
+    "dose",
+    "combined",
+    "blind"
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "experiment2": {
+    "sources": {
+      "research/queries.json": "4ecad894b5cb8973d065d4c75bcd2c4f01457392c8eb8da3b66dd02c7adb5b90",
+      "research/trace.json": "5ac681e65b85289fbef59dc6b9fd0458af35b2afba3c6f627552ca84f8d1217b"
+    },
+    "entries": {
+      "shielding": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "Safe reinforcement learning shielding avoid unsafe actions substituting an alternative action at decision time with minimal interference in a learned policy",
+            "limit": 10,
+            "sources": [
+              "arxiv"
+            ]
+          }
+        },
+        "rank": 1,
+        "paper": {
+          "source": "arxiv",
+          "id": "1708.08611v2",
+          "title": "Safe Reinforcement Learning via Shielding"
+        }
+      },
+      "microscopy": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "Atom-by-atom manipulation of individual silicon dopants in graphene via focused electron beam STEM bond inversion, stochastic motion and damage to target configurations",
+            "limit": 12
+          }
+        },
+        "rank": 2,
+        "paper": {
+          "source": "arxiv",
+          "id": "1712.08755v3",
+          "title": "Electron-Beam Manipulation of Silicon Dopants in Graphene",
+          "doi": "10.1021/acs.nanolett.8b02406"
+        }
+      }
+    }
+  },
+  "experiment3": {
+    "sources": {
+      "research/experiment3/queries.json": "841d48608ac132c41555a88e0cd84f5935a3fbd9dc1b5f942d30528c736d7cc6",
+      "research/experiment3/trace.json": "2b6be0c627673a2cc98d2bf19263eeabae64080400214993c90a57727acc5ad6"
+    },
+    "entries": {
+      "stem": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "Closed loop feedback control silicon dopant manipulation in graphene electron beam autonomous transition probabilities planning for atomic fabrication STEM reinforcement learning Putting Dune",
+            "limit": 8
+          }
+        },
+        "rank": 1,
+        "paper": {
+          "source": "arxiv",
+          "id": "2311.17894v1",
+          "title": "Learning and Controlling Silicon Dopant Transitions in Graphene using Scanning Transmission Electron Microscopy"
+        }
+      },
+      "reachability": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "Maximize probability of reaching a goal with a finite horizon and resource cost budget in a stochastic Markov decision process using dynamic programming reachability",
+            "limit": 8,
+            "sources": [
+              "arxiv"
+            ]
+          }
+        },
+        "rank": 2,
+        "paper": {
+          "source": "arxiv",
+          "id": "1411.5925v4",
+          "title": "The Linear Programming Approach to Reach-Avoid Problems for Markov Decision Processes"
+        }
+      }
+    }
+  },
+  "experiment4": {
+    "sources": {
+      "research/experiment4/queries.json": "e85cd73f7af011c126bce10960cafff3fa995f7c5a776c50318a0f23cb6ca454",
+      "research/experiment4/trace.json": "d21ee0ea971f4d989d4c7eda732324caaa97ff130677192b36d33359e50830c1"
+    },
+    "entries": {
+      "calibration": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "Learning universal policies with system identification, latent dynamics parameters estimated from separate calibration trajectories, dynamics conditioned policy generalization to unseen simulation parameters",
+            "limit": 8,
+            "sources": [
+              "arxiv"
+            ]
+          }
+        },
+        "rank": 1,
+        "paper": {
+          "source": "arxiv",
+          "id": "1702.02453v3",
+          "title": "Preparing for the Unknown: Learning a Universal Policy with Online System Identification"
+        }
+      }
+    }
+  },
+  "experiment6": {
+    "sources": {
+      "research/experiment6/queries.json": "63acd57f27c252430ad5c060df648e3267f43df83eb6b4ea60265e5d0588482b",
+      "research/experiment6/trace.json": "5cb7a738e99fcfe21b5260923231639eab332862989e4331e01156a4fe93ad2e"
+    },
+    "entries": {
+      "frontier": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "Multi-objective model checking Markov decision processes minimizing one reachability probability subject to another reachability probability threshold, Pareto frontier, randomized policies",
+            "limit": 8,
+            "sources": [
+              "arxiv"
+            ],
+            "enrich_citations": false,
+            "include_abstract": true,
+            "max_authors": 1
+          }
+        },
+        "rank": 1,
+        "paper": {
+          "source": "arxiv",
+          "id": "0810.5728v2",
+          "title": "Multi-Objective Model Checking of Markov Decision Processes",
+          "doi": "10.2168/LMCS-4(4:8)2008"
+        }
+      },
+      "state": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "State-wise policy improvement over a baseline with multiple objectives in MDPs safe policy improvement multi-objective reinforcement learning individual performance guarantees",
+            "limit": 8,
+            "sources": [
+              "arxiv"
+            ],
+            "enrich_citations": false,
+            "include_abstract": true,
+            "max_authors": 1
+          }
+        },
+        "rank": 4,
+        "paper": {
+          "source": "arxiv",
+          "id": "2106.00099v2",
+          "title": "Multi-Objective SPIBB: Seldonian Offline Policy Improvement with Safety Constraints in Finite MDPs"
+        }
+      }
+    }
+  },
+  "experiment7": {
+    "sources": {
+      "research/experiment7/queries.json": "73d11c74ddb352d259f51978f541b3d90c688f5bf2de209bbaa217fd9bd786d7",
+      "research/experiment7/trace.json": "750226e86cdec3c1f37ac946d26bfa393304cf891f3cc9fb31b385c1c4e11c78"
+    },
+    "entries": {
+      "mpnn": {
+        "request": {
+          "tool": "get_paper_by_id",
+          "arguments": {
+            "paper_id": "1704.01212",
+            "enrich_citations": false
+          }
+        },
+        "rank": null,
+        "paper": {
+          "source": "arxiv",
+          "id": "1704.01212v2",
+          "title": "Neural Message Passing for Quantum Chemistry",
+          "url": "https://arxiv.org/abs/1704.01212"
+        }
+      },
+      "double": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "How does deep reinforcement learning with double Q-learning mitigate overestimation of action values?",
+            "limit": 6,
+            "enrich_citations": false,
+            "include_abstract": false,
+            "max_authors": 1
+          }
+        },
+        "rank": 1,
+        "paper": {
+          "source": "arxiv",
+          "id": "1509.06461v3",
+          "title": "Deep Reinforcement Learning with Double Q-learning",
+          "url": "https://arxiv.org/abs/1509.06461"
+        }
+      }
+    }
+  },
+  "experiment8": {
+    "sources": {
+      "research/experiment8/queries.json": "5f5f60ccaf1731e889784be6b18818fb69891a23aefc13e4c6e667b5ad194a54",
+      "research/experiment8/trace.json": "465626f9445f0681b664563fcfa37f91096a6905a4c879500c1bb17cc1921cab"
+    },
+    "entries": {
+      "voltage": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "Silicon dopants in graphene electron beam manipulation at 55 and 60 keV bond inversion exchange and knock-on displacement cross sections Tripathi Susi",
+            "limit": 6,
+            "enrich_citations": false,
+            "include_abstract": false,
+            "max_authors": 1
+          }
+        },
+        "rank": 4,
+        "paper": {
+          "source": "arxiv",
+          "id": "1712.08755v3",
+          "title": "Electron-Beam Manipulation of Silicon Dopants in Graphene",
+          "doi": "10.1021/acs.nanolett.8b02406",
+          "url": "https://arxiv.org/abs/1712.08755"
+        }
+      },
+      "carbon": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "Meyer electron irradiation graphene carbon knock-on displacement cross section phonon motion",
+            "limit": 6,
+            "enrich_citations": false,
+            "include_abstract": false,
+            "max_authors": 1
+          }
+        },
+        "rank": 1,
+        "paper": {
+          "source": "arxiv",
+          "id": "1203.2372v2",
+          "title": "An accurate measurement of electron beam induced displacement cross sections for single-layer graphene",
+          "doi": "10.1103/PhysRevLett.108.196102",
+          "url": "https://arxiv.org/abs/1203.2372"
+        }
+      },
+      "cluster": {
+        "request": {
+          "tool": "semantic_search_papers",
+          "arguments": {
+            "query": "Dyck engineering silicon dopant dimers trimers and clusters using scanning transmission electron microscopy graphene",
+            "limit": 6,
+            "enrich_citations": false,
+            "include_abstract": false,
+            "max_authors": 1
+          }
+        },
+        "rank": 2,
+        "paper": {
+          "source": "arxiv",
+          "id": "1710.09416v2",
+          "title": "Assembling Di- and Multiatomic Si Clusters in Graphene via Electron Beam Manipulation",
+          "doi": "10.1002/smll.201801771",
+          "url": "https://arxiv.org/abs/1710.09416"
+        }
+      }
+    }
+  }
+}

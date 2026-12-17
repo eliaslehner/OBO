@@ -1,0 +1,4 @@
+# Additional dependencies for the recorded Windows CuPy training path
+-r ../submission/requirements.txt
+cuda-pathfinder==1.10.0
+cupy-cuda12x==14.2.0

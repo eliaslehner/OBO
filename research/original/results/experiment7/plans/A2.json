@@ -1,0 +1,33 @@
+{
+  "format": "atomfab-evaluation-plan-v1",
+  "structure": {
+    "name": "A2",
+    "nx": 3,
+    "ny": 2,
+    "target": [
+      2,
+      3,
+      4,
+      19
+    ],
+    "protected": [
+      6
+    ],
+    "sensitive": [
+      4,
+      11
+    ],
+    "initial": null
+  },
+  "settings": {
+    "displacement": 3,
+    "actions": 18,
+    "exposure": 32,
+    "scenario": "fabrication"
+  },
+  "episodes": 4000,
+  "si_slots": 6,
+  "manual": false,
+  "backend": "hybrid",
+  "sha256": "7fafe06492a7262fb349ca03e7f08385e818e5ea410f7a59331f78adfdfcba7a"
+}

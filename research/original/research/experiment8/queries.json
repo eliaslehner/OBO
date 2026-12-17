@@ -1,0 +1,56 @@
+{
+  "sources": {
+    "tool": "list_sources",
+    "arguments": {}
+  },
+  "voltage": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Silicon dopants in graphene electron beam manipulation at 55 and 60 keV bond inversion exchange and knock-on displacement cross sections Tripathi Susi",
+      "limit": 6,
+      "enrich_citations": false,
+      "include_abstract": false,
+      "max_authors": 1
+    }
+  },
+  "carbon": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Meyer electron irradiation graphene carbon knock-on displacement cross section phonon motion",
+      "limit": 6,
+      "enrich_citations": false,
+      "include_abstract": false,
+      "max_authors": 1
+    }
+  },
+  "dwell": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Feedback control for automated STEM manipulation of silicon in graphene using dwell time and electron beam positioning",
+      "limit": 6,
+      "enrich_citations": false,
+      "include_abstract": false,
+      "max_authors": 1
+    }
+  },
+  "cluster": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Dyck engineering silicon dopant dimers trimers and clusters using scanning transmission electron microscopy graphene",
+      "limit": 6,
+      "enrich_citations": false,
+      "include_abstract": false,
+      "max_authors": 1
+    }
+  },
+  "control": {
+    "tool": "semantic_search_papers",
+    "arguments": {
+      "query": "Semi-Markov decision processes for reinforcement learning with variable action durations and continuous time control",
+      "limit": 6,
+      "enrich_citations": false,
+      "include_abstract": false,
+      "max_authors": 1
+    }
+  }
+}

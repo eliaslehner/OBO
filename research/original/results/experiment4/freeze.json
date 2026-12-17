@@ -1,0 +1,403 @@
+{
+  "format": "atomfab-hidden-rates-v1",
+  "frozen_utc": "2026-12-15T20:33:21.142023+00:00",
+  "inputs": {
+    "code": {
+      "__init__": "b39b1e04056f9939038946b87d7fb6bc8784a1a736d5743f724f3f32639f5276",
+      "design": "42dada8180b4d43932007cfa6b518b6c3a0ff92058323781188e45ac0605265e",
+      "environment": "839379b41e824ed5426bd89196c4d4a7537fae692bf00d1a70dcdf14aa91ca2c",
+      "policy": "f5e169ac903e7dbca2b1605b1486873175321d668494f33cd444a7353287c55f",
+      "calibrate": "da8e084842a8df1d5ed911022e6455c3c2bced340eab31934e4e14cb5d0ee5aa",
+      "train": "1eefca22bcb91e4d5bfbfdd4d0c94f7e97c0b23dbd06da43304714903cfb80cc",
+      "develop": "9571ae911c83baa4386447538ce7157e491288b62e78beb8731c6a4fa62532fb",
+      "analysis": "18d16667020d7cdec4fcd512db8a06153d29d9dc4a1e99d1ccd1860f15ccbefd",
+      "run": "ee6caf3032cab3619092328513c66ef630463b15437a66d1c716fb53fa56b823"
+    },
+    "evidence": {
+      "models.json": "257269c7e7469b2d82a59d2b9687940b308ca66c359e2993f2b0959b51f37f93",
+      "calibration.csv": "95dccd8f4ee516acda00bb641ebaf868718b4c8eb2cbbc126fb7c6e331d369ac",
+      "development.csv": "e2340804404b3dd666f3345bf3ff412869ad6aea0619ecf952d0ade7bd754cb2",
+      "price.json": "278509bd7d70aebcc51172c89ce81111404ab28a3e368e9968271004105bc8ea"
+    },
+    "protocol": "b5e0e10ad76b53217b13b51d7400cb64c36bb1524981d05fe7085a94b5753e57",
+    "simulator": "9cab1d4b3f0ffdf71e40a22eb79fb6263ea8517c744a2d5e2de67d632701566d",
+    "solver": "a18dbdf68848a8a608163f59466fc52497ae16776e76e713b202098bd8957203",
+    "y_lab": "7504de669ffba2085fb0d6bb0ffb2ac8a70c1659692cb2087cbe97c6316509a5"
+  },
+  "software": {
+    "python": "3.11.15",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "atomfab-gym": "0.6.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "gymnasium": "1.4.0",
+    "jax": "0.8.3",
+    "jax-md": "0.2.29",
+    "ase": "3.30.0",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2"
+  },
+  "excluded": [
+    17,
+    29,
+    41,
+    71,
+    72,
+    101,
+    211,
+    307,
+    401,
+    503,
+    601,
+    701,
+    809,
+    9182,
+    49182,
+    845319,
+    2601215,
+    3615101,
+    42681357,
+    74206123,
+    464963930,
+    563055469,
+    657860969,
+    1076589102,
+    1781519868
+  ],
+  "price": 0.018,
+  "feasible": true,
+  "plan": {
+    "format": "atomfab-evaluation-plan-v1",
+    "structure": {
+      "name": "Y with sensitive arm",
+      "nx": 3,
+      "ny": 2,
+      "target": [
+        3,
+        11,
+        12,
+        13
+      ],
+      "protected": [
+        6
+      ],
+      "sensitive": [
+        4,
+        11
+      ],
+      "initial": null
+    },
+    "settings": {
+      "displacement": 3,
+      "actions": 18,
+      "exposure": 32,
+      "scenario": "fabrication"
+    },
+    "episodes": 800,
+    "si_slots": 4,
+    "manual": false,
+    "backend": "hybrid"
+  },
+  "plan_sha256": "49adc1c5c812cd186848ea02d285f1c668c052ad23b0cb0fbe7eb5fe42967eb1",
+  "scenarios": 800,
+  "methods": [
+    "learned-1",
+    "learned-2",
+    "learned-3",
+    "learned-4",
+    "learned-5",
+    "uncosted-1",
+    "uncosted-2",
+    "uncosted-3",
+    "uncosted-4",
+    "uncosted-5",
+    "nominal",
+    "midpoint",
+    "oracle",
+    "public",
+    "oracle_free",
+    "planner_two",
+    "planner"
+  ],
+  "models_per_rate": 5,
+  "reported_law": {
+    "ordinary": {
+      "exchange": [
+        0.38,
+        0.8,
+        0.92
+      ],
+      "unintended": [
+        0.17,
+        0.085,
+        0.035
+      ],
+      "damage": [
+        0.008,
+        0.016,
+        0.035
+      ],
+      "miss": [
+        0.44199999999999995,
+        0.09899999999999998,
+        0.009999999999999898
+      ]
+    },
+    "sensitive": {
+      "exchange": [
+        0.22,
+        0.47,
+        0.52
+      ],
+      "unintended": [
+        0.19,
+        0.12,
+        0.05
+      ],
+      "damage": [
+        0.23,
+        0.32,
+        0.42
+      ],
+      "miss": [
+        0.36,
+        0.09000000000000008,
+        0.010000000000000009
+      ]
+    }
+  },
+  "actual_laws": {
+    "0.0": {
+      "ordinary": {
+        "exchange": [
+          0.38,
+          0.8,
+          0.92
+        ],
+        "unintended": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "damage": [
+          0.008,
+          0.016,
+          0.035
+        ],
+        "miss": [
+          0.612,
+          0.18399999999999994,
+          0.04499999999999993
+        ]
+      },
+      "sensitive": {
+        "exchange": [
+          0.22,
+          0.47,
+          0.52
+        ],
+        "unintended": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "damage": [
+          0.23,
+          0.32,
+          0.42
+        ],
+        "miss": [
+          0.55,
+          0.20999999999999996,
+          0.06000000000000005
+        ]
+      }
+    },
+    "0.25": {
+      "ordinary": {
+        "exchange": [
+          0.38,
+          0.8,
+          0.92
+        ],
+        "unintended": [
+          0.0425,
+          0.02125,
+          0.00875
+        ],
+        "damage": [
+          0.008,
+          0.016,
+          0.035
+        ],
+        "miss": [
+          0.5695,
+          0.16274999999999995,
+          0.03624999999999989
+        ]
+      },
+      "sensitive": {
+        "exchange": [
+          0.22,
+          0.47,
+          0.52
+        ],
+        "unintended": [
+          0.0475,
+          0.03,
+          0.0125
+        ],
+        "damage": [
+          0.23,
+          0.32,
+          0.42
+        ],
+        "miss": [
+          0.5025,
+          0.17999999999999994,
+          0.0475000000000001
+        ]
+      }
+    },
+    "0.5": {
+      "ordinary": {
+        "exchange": [
+          0.38,
+          0.8,
+          0.92
+        ],
+        "unintended": [
+          0.085,
+          0.0425,
+          0.0175
+        ],
+        "damage": [
+          0.008,
+          0.016,
+          0.035
+        ],
+        "miss": [
+          0.5269999999999999,
+          0.14149999999999996,
+          0.02749999999999997
+        ]
+      },
+      "sensitive": {
+        "exchange": [
+          0.22,
+          0.47,
+          0.52
+        ],
+        "unintended": [
+          0.095,
+          0.06,
+          0.025
+        ],
+        "damage": [
+          0.23,
+          0.32,
+          0.42
+        ],
+        "miss": [
+          0.45499999999999996,
+          0.1499999999999999,
+          0.03499999999999992
+        ]
+      }
+    },
+    "0.75": {
+      "ordinary": {
+        "exchange": [
+          0.38,
+          0.8,
+          0.92
+        ],
+        "unintended": [
+          0.1275,
+          0.06375,
+          0.026250000000000002
+        ],
+        "damage": [
+          0.008,
+          0.016,
+          0.035
+        ],
+        "miss": [
+          0.48449999999999993,
+          0.12024999999999997,
+          0.018749999999999933
+        ]
+      },
+      "sensitive": {
+        "exchange": [
+          0.22,
+          0.47,
+          0.52
+        ],
+        "unintended": [
+          0.14250000000000002,
+          0.09,
+          0.037500000000000006
+        ],
+        "damage": [
+          0.23,
+          0.32,
+          0.42
+        ],
+        "miss": [
+          0.4075,
+          0.1200000000000001,
+          0.022499999999999964
+        ]
+      }
+    },
+    "1.0": {
+      "ordinary": {
+        "exchange": [
+          0.38,
+          0.8,
+          0.92
+        ],
+        "unintended": [
+          0.17,
+          0.085,
+          0.035
+        ],
+        "damage": [
+          0.008,
+          0.016,
+          0.035
+        ],
+        "miss": [
+          0.44199999999999995,
+          0.09899999999999998,
+          0.009999999999999898
+        ]
+      },
+      "sensitive": {
+        "exchange": [
+          0.22,
+          0.47,
+          0.52
+        ],
+        "unintended": [
+          0.19,
+          0.12,
+          0.05
+        ],
+        "damage": [
+          0.23,
+          0.32,
+          0.42
+        ],
+        "miss": [
+          0.36,
+          0.09000000000000008,
+          0.010000000000000009
+        ]
+      }
+    }
+  }
+}

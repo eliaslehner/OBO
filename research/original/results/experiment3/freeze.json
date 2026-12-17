@@ -1,0 +1,96 @@
+{
+  "primary": "reach vs planner_two on y-risk",
+  "frozen_utc": "2026-12-15T19:38:27.835897+00:00",
+  "dev_seed": 657860969,
+  "episodes": {
+    "dev": {
+      "y-risk": 64,
+      "y": 64
+    },
+    "final": {
+      "y-risk": 800,
+      "y": 240
+    }
+  },
+  "inputs": {
+    "models": {
+      "y/401.json": "bb1fceb89e366e1f2bb60a6b219c79a45dad5135e3ed6027d4847348b347c5f6",
+      "y/503.json": "9175fd7cbbd6fbe48d37de796bfdb66167af173646b808e743ddf4e09ef84ab2",
+      "y/601.json": "f138175ee6f25d5ad412c347f9d07e18658518ef5113dacf4eeb61cabcf81cec",
+      "y/701.json": "becb58c6ba131a782646c70fafb2cdbb5f73cb732e877b7d69d5711c2055492e",
+      "y/809.json": "ca0a47d61eacac4f22d27195de3cfb415d57d40fe27bf5e2dabeac620cefb082",
+      "y/previous-101/features.json": "b5371f1610509d66a19bf5ebaa673d7492b542f8906be390fc807fdf1050d8d9",
+      "y/previous-101/router.json": "6e578cae0e62005e54d6f97b65101dde1201bb36e0edb776b3a8d7a46db44e62",
+      "y/previous-211/features.json": "53428f0a084f2146523c38c7056afeb36dd21c7d026417df9fe5c754fb7ee489",
+      "y/previous-211/router.json": "82abffd0e9b4d60b3bcdb0ff79251b977d376119b58f64d05a47055dce27f725",
+      "y/previous-307/features.json": "36816363fa13befaca59c4f584fd4da2ada5a4da15ca684101ef50ad66b2c5dc",
+      "y/previous-307/router.json": "198fd09168cf7e9e7eb2e7ef4c199bea26eed926d9b1d1abade6133aff7f70fd",
+      "y-risk/401.json": "e7fd661b9068d6e7dec7cf36f674c0bc740bbeda104d77b7f7030d94261031e5",
+      "y-risk/503.json": "44b27d24e9762210e29014efe9e84a9edc60762dfd25962540ebec52030218a2",
+      "y-risk/601.json": "56fbf644c21630fe81c39eff3903b6b9ee4bd16739b2778ce60f0e74a2b75b45",
+      "y-risk/701.json": "8e4954fb7a450729b95bfe1eeb9f5674acecd665a59d216124ec35c2cce2a1ea",
+      "y-risk/809.json": "400c71e0cd5abaf918bf83938a8774b1ca96e117299261325d4ea909e91ede03",
+      "y-risk/previous-101/features.json": "fd40f3df1c442c3a04a15b6d95fb7b595975576299089a43f9604aa6fdcbc32c",
+      "y-risk/previous-101/router.json": "abaa1bb403d72d6ae86727f474e5ccd9a43cac0ef88c6f4c3a6b92bb75525a96",
+      "y-risk/previous-211/features.json": "c5b0fa90dce6466ab35d4edc9ec59461b93fcfdaad7394692922b8cb172c9719",
+      "y-risk/previous-211/router.json": "5ce856fcca08fd0e5eb50b65e97a186e599108cbee39165575d47a89b4c4fe5d",
+      "y-risk/previous-307/features.json": "7622d232df49e94ee3bec854493de046565984a608b02f944788f700856c85bf",
+      "y-risk/previous-307/router.json": "9214ace9287419804c7f04d2b24c79667707a83352b7729bac95860f0a83d5f9"
+    },
+    "protocol": "51f44426ff7e0389449e2b9d9d1a360922ef34bd6c90b3f422c11bb80d284fa1",
+    "code": {
+      "design.py": "f2c8a0fdfc91b410752e2b633002f07f6f885b96cbf0414bedd9da350191b6d1",
+      "fit.py": "d9d46c7a4b92a685379b64b0b1260c92aee6b9d1ff4a596bc6684e463068a8a4",
+      "policy.py": "aee39b08234de00f32d8878c027be065effbf555cd77fa27da4d9d5c1eb48aaf",
+      "panel.py": "870a601fb6bf0140d4a334b6a456654b00eb8877600b1a0c7ca6666ab21e3ddc",
+      "run.py": "526305641d2b8e932eddf9bf997be1056e04e8257d4a6cbe1b92b9ec03f11223"
+    },
+    "previous": "b37a837b3f43ad6a5ee386fbd2ba430dbc3c8a9b44576c92afde1e85fff96cf0",
+    "y_lab": "7504de669ffba2085fb0d6bb0ffb2ac8a70c1659692cb2087cbe97c6316509a5",
+    "simulator": "9cab1d4b3f0ffdf71e40a22eb79fb6263ea8517c744a2d5e2de67d632701566d"
+  },
+  "excluded": [
+    17,
+    29,
+    41,
+    71,
+    72,
+    101,
+    211,
+    307,
+    401,
+    503,
+    601,
+    701,
+    809,
+    9182,
+    845319,
+    2601215,
+    3615101,
+    464963930,
+    657860969,
+    1076589102,
+    1781519868
+  ],
+  "software": {
+    "python": "3.11.15",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "machine": "arm64",
+    "atomfab-gym": "0.6.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "gymnasium": "1.4.0",
+    "jax": "0.8.3",
+    "jax-md": "0.2.29",
+    "ase": "3.30.0",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2"
+  },
+  "development": {
+    "dev/y/controls.json": "e889a5bbe913b2bafa87c1f00a50aa999020e1e3ff50ad5adac138b02b64c1a3",
+    "dev/y/reach.json": "3e14415506e65dde968f8bbc8b99ab885fc55ecaed26cd7feb386d77232a0071",
+    "dev/y-risk/controls.json": "a7409fa6818b6e18d1ed90c66953a069d2f9dca90823bb44667da8fa2ace46fb",
+    "dev/y-risk/reach.json": "00d786cf40bc0e3be79da25eab6bb0121228ba36c165f2322109fba337de29b1"
+  }
+}

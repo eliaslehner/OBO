@@ -1,0 +1,59 @@
+{
+  "inputs": {
+    "simulator": "9cab1d4b3f0ffdf71e40a22eb79fb6263ea8517c744a2d5e2de67d632701566d",
+    "files": {
+      "atomfab/atomfab_gym/data/compact_layouts.json": "5f4aab95732bb141c6ac4d55fd403b267b2550026db67991e175beadc6812584",
+      "atomfab/atomfab_gym/data/interaction_parameters.json": "276cbec6574c34577462dfc963a02f757b409e06ee4d49a37c2e4f2174edcc12",
+      "atomfab/atomfab_gym/data/literature_parameters.json": "c3dd49b62fa636295215395da40d3ef7ef7dbd934ed16dc3d95640e6ebac1b53",
+      "atomfab/atomfab_gym/data/SiC.tersoff": "333cb3e2e0384874f6c04a2f0c5a7ec30ec77c85e6c87c3770e06cd042756fec",
+      "atomfab/atomfab_gym/data/SiC_Erhart-Albe.tersoff": "abb3435e9fa4bd1a80e3c9ef548ec0bdf2d3ad1e9c87f715df341af98015e25e",
+      "atomfab/hackathon/experiment8/__init__.py": "9a5828204c1a0deae916b7b1f336c868eb7d56b68f8ebd5e2be10d4d12508b74",
+      "atomfab/hackathon/experiment8/analysis.py": "8d55b579f0504759bfb5f0227c55be2b86eb5a273d82760ef820f8ea82bec4a5",
+      "atomfab/hackathon/experiment8/episodes.py": "41d72aedd486ec7081a9efe8c84eeca7ae539c241580fcdb749ca994ab5d21bb",
+      "atomfab/hackathon/experiment8/impact.py": "99fbc51278f4087896c14357d7705af27f6b4d211cd076d2ed2b244894836ab7",
+      "atomfab/hackathon/experiment8/mechanism.py": "78bd95112325d35a26dd4e7efa98e944db8b5240557a4c54c7488dd958aba177",
+      "atomfab/hackathon/experiment8/plot.py": "b1928467a69f8048ee73be3a953d7cb98364a78179702ec4a4c9d4377e8f56da",
+      "atomfab/hackathon/experiment8/policy.py": "6478bac0b49eb5aea1fbc37d8454e5e1bdfe8d3c8b0a1cd8a389cd49b7e7a714",
+      "atomfab/hackathon/experiment8/report.py": "4e2a291bbe2e82c93197c77646193acb9829719a61d2992e8466b4005f915ecd",
+      "atomfab/hackathon/experiment8/run.py": "614b9f2ebb3db3d55054b46df511685192985b4d4eca00b540c1467ed8064ef0",
+      "atomfab/hackathon/experiment8/test_experiment8.py": "16d45d2d259f623ced0de08fbfe7313cc90f6ea4d14a38da35f396a667797e70",
+      "atomfab/hackathon/experiment8/test_physics.py": "814c7b3dea83a71770a43b580b28f4c0350700e4b14708919f4d943bc402ac3d",
+      "atomfab/hackathon/experiment8/train.py": "8cad1084a3b713457e17130a0bd69359153b529ff23051a5cc38d9200db3ab76",
+      "atomfab/hackathon/experiment8/verify.py": "1bccf32acddc1d6a59f7d95bf1dd136cd547078fcb43677bd6579ce8c5ab7714",
+      "research/experiment8/queries.json": "5f5f60ccaf1731e889784be6b18818fb69891a23aefc13e4c6e667b5ad194a54",
+      "research/experiment8/trace.json": "465626f9445f0681b664563fcfa37f91096a6905a4c879500c1bb17cc1921cab",
+      "results/experiment8/checkpoints/8101.npz": "35de0c77e61d3c7217b9d89d92122c61ced377141818f49aa23e50118e83d4b0",
+      "results/experiment8/checkpoints/8209.npz": "3c2ce0b7496fb8689f398d3f0cc4fd453b0244cf77507ea6b63edb794d6229de",
+      "results/experiment8/checkpoints/8311.npz": "7e4188d8f2e559d9fd4e4aa205e324b79b9860ab311a136269f9e342980655ec",
+      "results/experiment8/checkpoints/8419.npz": "5597f185227632341a3571a836a8dcb0610ec3c794d2c9b7841cf47073a99dd0",
+      "results/experiment8/checkpoints/8521.npz": "c7e2e027cafb63486e8455cbd3da9070667b30792c52f91b40f47e22a05ad39c",
+      "results/experiment8/PROTOCOL.md": "24c99bf7d9ed5ad09f8cb2722c298eea12ec8c5d8e6bca5f1c6cfcabd67cbd7c",
+      "results/experiment8/selection.json": "fe676aca61a1dddadd1460de0215b519bb110877f42bb317347dddfac5eb3f5e",
+      "results/experiment8/training.csv": "c16c21a776c1dd20c4adf115ce7ae96c421b35254ca7be8333db2c2e25836e86",
+      "results/experiment8/validation.csv": "b7eb5f65bc0708651f65aa62dab69aa644e63c54c1c4004b7fde2339435985b0"
+    }
+  },
+  "software": {
+    "python": "3.11.15",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "atomfab-gym": "0.6.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "gymnasium": "1.4.0",
+    "jax": "0.8.3",
+    "jax-md": "0.2.29",
+    "ase": "3.30.0",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2"
+  },
+  "fits": [
+    8101,
+    8209,
+    8311,
+    8419,
+    8521
+  ],
+  "utc": "2026-12-16T16:14:21.120838+00:00"
+}

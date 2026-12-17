@@ -1,0 +1,113 @@
+{
+  "exp3_seed": 401,
+  "exp6_seeds": [
+    401,
+    503,
+    601,
+    701,
+    809
+  ],
+  "archive_sha256": "7b3a5a398742ed20d784d725b15910673137013bd5489f6a070c2ea6e6892e6c",
+  "methods": [
+    "random",
+    "greedy",
+    "dose_aware",
+    "planner_two",
+    "planner",
+    "exp3",
+    "exp6",
+    "dp"
+  ],
+  "plans": {
+    "c6a72265e7365e3880e8ace785e063877114cbe63cd49d60c038b89ad37d0fe3": {
+      "case": "A1",
+      "states": 8855,
+      "tables": {
+        "exp3": "773b482aeba549055fea6892fc64bab79d6c4c4a481cd2ca5529251b124abcc9",
+        "exp6": "5e5ed3d0f98beb19db2afa371e4ebb34ab9199e9fcc49cbd5cc9d4fd63cad453",
+        "dp": "703cebc8581e1f0accecdd8d63eaf487367a3974a1d33f0e28ae05489312f4d9"
+      }
+    },
+    "7fafe06492a7262fb349ca03e7f08385e818e5ea410f7a59331f78adfdfcba7a": {
+      "case": "A2",
+      "states": 8855,
+      "tables": {
+        "exp3": "c41799b2fd22a45d42fd8d676c6c4234c202ebb1189db2cef6184599f6393f2e",
+        "exp6": "610317d8682ca9171cd1a1879723433c2f972b600f828dff3757785e3413770a",
+        "dp": "ff2e39b7e3aefbe853d6d5ddfd185b21d1502733c5399da113918779c761246a"
+      }
+    },
+    "b55103d2342df10576cde004063ddf981d3d4c79f5187379fac17510222dd96b": {
+      "case": "B1",
+      "states": 8855,
+      "tables": {
+        "exp3": "d5829aefa3babadc98bcad231f894fb7d4d3ab7f4a44b58c54d00d252f1a90e1",
+        "exp6": "558faa8952b05579e49ccdea582dafc8911dffbaf141e08501f7c14fef30b15a",
+        "dp": "dda07a6173f601e7df62b4ad53890fc58659708e028917a4b4449719f16c85bc"
+      }
+    },
+    "7082df7fcd0557bfce7395680d73fae6c8195042417e4723b56cf3c4e57fc75e": {
+      "case": "B2",
+      "states": 8855,
+      "tables": {
+        "exp3": "4a22f8d59dff4a9b69dd17cb5c7d4aedf8953e864e359c6f459bafbbcfc76f0f",
+        "exp6": "b6626279d52d5304d8a8247a220278937d80912c428d839d1b58df53ec7695dc",
+        "dp": "c85a9aad6588169d5124ee7f45e1af28a3a3b84e78986d3fb20a0df073a83f41"
+      }
+    },
+    "1123b40a1c3ceab9d67b907e715967aa181863b3723e3d89d0fd2376bea00588": {
+      "case": "C1",
+      "states": 8855,
+      "tables": {
+        "exp3": "52e35cf2ad6548d828a4d839e5301969a1344dec08bab0b7161f9a0ef35c46c6",
+        "exp6": "5fadcfb23d615258a0ba91aaef823da031a3feb04f462623d16744d7af7bc9ac",
+        "dp": "7f35f0196a2eb2dbfc5e52f029699b59fc2e8305aa83c2ed110cda2c22a4943c"
+      }
+    },
+    "b46f7b40165ed31ae0519d9ae410cbfd4f70d296bfdcf8aaf9caecc440ca1b87": {
+      "case": "C2",
+      "states": 8855,
+      "tables": {
+        "exp3": "e50cef1b951897a13e2d8240cae0aa2731a413c2fe85629d4fbdcfdb12f24a87",
+        "exp6": "ae8858ceec0bb95c73202ac8efb094c30efda7c3c7ffaa186bdca34a0ca667ad",
+        "dp": "acbf889152e66fa87e03be93f74432a8000bc816619627a852f5724eda409d6c"
+      }
+    },
+    "0ec0317d0e2c27dbe9d09ae23a641e69dcf3649fa9b540ec8f401655b341d787": {
+      "case": "original",
+      "states": 8855,
+      "tables": {
+        "exp3": "8a0acca4f8963cc09a355ef6324641b18b0534b851f81563c6f35cc7a1318556",
+        "exp6": "4c764ab6b11c869678ed22a5cf55e2721499263e7daf6721267660323d2deec9",
+        "dp": "7d0910762b7a98830aba0498d0477db50668d9b4b24ae2c9ea729c495a9fc6ff"
+      }
+    },
+    "c873d2fcd8bc317039591d712ede0644d4896e92d81bf37f1c2e19ab79b8db68": {
+      "case": "centered",
+      "states": 8855,
+      "tables": {
+        "exp3": "1e53eae98a2ddf9fd7837ff717566c6dfc72d4b812b8ffdce477008bef9481cd",
+        "exp6": "892264d459efba1d0ad7bdff4ca135ed4e0fe810c1a36bac10d09a2f54f97edd",
+        "dp": "ff8e458035ed2d635d6fc244ad82d5da742e13588a3b75c83c81d9597f6ec0c0"
+      }
+    },
+    "c474914d8aff8fd9c801b8331720366ea748e75c5c73cb9e86964466f7aeec7e": {
+      "case": "trimer",
+      "states": 1771,
+      "tables": {
+        "exp3": "c7959a8c5c22a536bec0fe1dfb588f793698f541dd820aa973a2d85f6344455f",
+        "exp6": "9b8257c86e2a295be21547649f212b521762c366cee91e36c38b8395c8a43a48",
+        "dp": "0ba4f8a3cfc89d9c7c0ca684f52c4685dde0172b184f8674c5242bdec7535200"
+      }
+    },
+    "d72ed8a835b5702abc5673f83a78e60475bf8c66b43329dfbecf6e2344018a5f": {
+      "case": "ring",
+      "states": 100947,
+      "tables": {
+        "exp3": "34bd156565914fd1452a7c972f1badce44373207ed53b74eab80d81215ca126f",
+        "exp6": "675ca7efae070772d83057196b29545a20c0ded79b99cd95072c9a2db897545d",
+        "dp": "b70857a868465918110ccee77bc0a645b8f076394a71d7eb668ba4d1cfc6f75c"
+      }
+    }
+  }
+}

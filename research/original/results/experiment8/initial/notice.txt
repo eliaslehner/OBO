@@ -1,0 +1,9 @@
+# Superseded evaluation and correction notice
+
+The first evaluation used the validation-selected nominal planner prior to construct the learned agents’ features as well. Training and validation of those five networks used the conservative prior throughout. This violated the [protocol](../PROTOCOL.md). The first mean learned completion of 30.29% is therefore a result under a feature shift. It is excluded from the primary analysis. The initial planner (54.00%) and stock dose-aware policy (50.50%) did not have this mismatch.
+
+The review took place **after** the first results became visible. This folder preserves all original trajectory blocks, trial data, reports, derived tables, digests and receipts. The original code and shared physics outputs are in commit `15dff8d`. To replay this historical audit, use that commit in a separate checkout and copy this folder's contents into its `results/experiment8` folder, keeping the original shared diagnostic files. Then run `python -m experiment8.verify` with the project environment.
+
+## Correction fixed before the new draw
+
+Use the conservative feature prior for phys_rl unconditionally and the validation-selected prior for ctmc_planner. Add a regression test. Keep all five weights, scenarios, layouts, training and validation logs, sample sizes, endpoints and analysis unchanged. Freeze the corrected source and this notice before drawing 2,200 new disjoint seeds and repeating the entire 25,600-episode evaluation. Exclude every original seed. Report the new run regardless of performance. The second sample tests new stochastic trajectories on the same six layouts. It is not a second set of unseen geometries.

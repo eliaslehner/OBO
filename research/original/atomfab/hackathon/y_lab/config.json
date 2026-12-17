@@ -1,0 +1,19 @@
+{
+  "backend": "hybrid",
+  "targets": {
+    "y": {"name": "Y", "nx": 3, "ny": 2, "target": [3, 11, 12, 13], "protected": [6], "sensitive": [4]},
+    "y-risk": {"name": "Y with sensitive arm", "nx": 3, "ny": 2, "target": [3, 11, 12, 13], "protected": [6], "sensitive": [4, 11]}
+  },
+  "settings": {"displacement": 3, "actions": 18, "exposure": 32, "scenario": "fabrication"},
+  "train": {"steps": 1536, "seeds": [101, 211, 307], "shuffle_seed": 9182},
+  "models": {
+    "dose_q": ["shaped", "sparse", "damage8"],
+    "route_q": ["shaped", "sparse", "damage8"],
+    "joint_sarsa": ["shaped", "sparse", "damage8"],
+    "exposure": ["shaped"]
+  },
+  "baselines": ["random", "greedy", "dose_aware"],
+  "comparators": ["fixed_two", "planner_two"],
+  "dev": {"episodes": 64, "seed": 3615101},
+  "final": {"episodes": 200, "seed": null}
+}

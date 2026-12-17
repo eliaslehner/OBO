@@ -1,0 +1,290 @@
+[
+  {
+    "method": "sparse",
+    "fit": 7411,
+    "updates": 0,
+    "seconds": 4.0000013541430235e-06,
+    "loss": null,
+    "sha256": "67cf928d762a5c21c4d9411cb991e14be9d9bf203d1c768ae8c254798888535f"
+  },
+  {
+    "method": "distance",
+    "fit": 7411,
+    "updates": 0,
+    "seconds": 4.0000013541430235e-06,
+    "loss": null,
+    "sha256": "67cf928d762a5c21c4d9411cb991e14be9d9bf203d1c768ae8c254798888535f"
+  },
+  {
+    "method": "damage",
+    "fit": 7411,
+    "updates": 0,
+    "seconds": 4.0000013541430235e-06,
+    "loss": null,
+    "sha256": "67cf928d762a5c21c4d9411cb991e14be9d9bf203d1c768ae8c254798888535f"
+  },
+  {
+    "method": "dose",
+    "fit": 7411,
+    "updates": 0,
+    "seconds": 4.0000013541430235e-06,
+    "loss": null,
+    "sha256": "67cf928d762a5c21c4d9411cb991e14be9d9bf203d1c768ae8c254798888535f"
+  },
+  {
+    "method": "combined",
+    "fit": 7411,
+    "updates": 0,
+    "seconds": 4.0000013541430235e-06,
+    "loss": null,
+    "sha256": "67cf928d762a5c21c4d9411cb991e14be9d9bf203d1c768ae8c254798888535f"
+  },
+  {
+    "method": "blind",
+    "fit": 7411,
+    "updates": 0,
+    "seconds": 4.0000013541430235e-06,
+    "loss": null,
+    "sha256": "68132460139a1c8a231fc9351f2f0eeb484b272b07e47b63467a71bfe8a24de6"
+  },
+  {
+    "method": "sparse",
+    "fit": 7411,
+    "updates": 128,
+    "seconds": 0.2455245000019204,
+    "loss": 0.070414699614048,
+    "sha256": "accf95af7045d3ca5e74ff0c16a19bc297c345c8b8116914616e43006489f04a"
+  },
+  {
+    "method": "distance",
+    "fit": 7411,
+    "updates": 128,
+    "seconds": 0.2455245000019204,
+    "loss": 0.11546643078327179,
+    "sha256": "edc8dec7924528558157d26443f761566e80ff5a94da57a4226dd17cc1ce6682"
+  },
+  {
+    "method": "damage",
+    "fit": 7411,
+    "updates": 128,
+    "seconds": 0.2455245000019204,
+    "loss": 0.12158741801977158,
+    "sha256": "2449364998af1b13452f11f2ef6b0185a2cb2b871edc1da486248a23327ac473"
+  },
+  {
+    "method": "dose",
+    "fit": 7411,
+    "updates": 128,
+    "seconds": 0.2455245000019204,
+    "loss": 0.0708310604095459,
+    "sha256": "dcb3d71d4621aee49ea999e0f6726dc6ed0ad36712d77a910529c4b47040d704"
+  },
+  {
+    "method": "combined",
+    "fit": 7411,
+    "updates": 128,
+    "seconds": 0.2455245000019204,
+    "loss": 0.17282554507255554,
+    "sha256": "3816dbc93acabe78671d1a9f3b8dcf69fc184665c6788ba52f8802f018163906"
+  },
+  {
+    "method": "blind",
+    "fit": 7411,
+    "updates": 128,
+    "seconds": 0.2455245000019204,
+    "loss": 0.18130694329738617,
+    "sha256": "a5d2364c452b2cbf60cd02ad49223f9bbe6ef2d8ead0a63ef5aa5b8a144a92b7"
+  },
+  {
+    "method": "sparse",
+    "fit": 7411,
+    "updates": 512,
+    "seconds": 0.8794592999984161,
+    "loss": 0.034117117524147034,
+    "sha256": "d21896e747d59cf6a9528a5ec1a79e59c4e47a5364c777f3dfba8c723c0873dd"
+  },
+  {
+    "method": "distance",
+    "fit": 7411,
+    "updates": 512,
+    "seconds": 0.8794592999984161,
+    "loss": 0.08084999769926071,
+    "sha256": "a41b2dd2af40856aafde89ae8e393753e37a8b3cfa716c70d1dbca8f1256512c"
+  },
+  {
+    "method": "damage",
+    "fit": 7411,
+    "updates": 512,
+    "seconds": 0.8794592999984161,
+    "loss": 0.10724125057458878,
+    "sha256": "5f9d51131ee0a6f6c75efd43ecb2aa510524a6992fd4907fa4e14241cc5e1a9b"
+  },
+  {
+    "method": "dose",
+    "fit": 7411,
+    "updates": 512,
+    "seconds": 0.8794592999984161,
+    "loss": 0.03306780755519867,
+    "sha256": "2638cff2921d2976e79552799084ac41199859b41335f3b968b08a9a79c2bdf1"
+  },
+  {
+    "method": "combined",
+    "fit": 7411,
+    "updates": 512,
+    "seconds": 0.8794592999984161,
+    "loss": 0.16971945762634277,
+    "sha256": "4d7614c539a226fc9fc245c6c5406cd705983b3eff5b7b920da35e0e7529fa50"
+  },
+  {
+    "method": "blind",
+    "fit": 7411,
+    "updates": 512,
+    "seconds": 0.8794592999984161,
+    "loss": 0.15988264977931976,
+    "sha256": "e19ee1c0fc0195eccb5bf7d885a0458d2536b0d435678ff655206d46fb23ecb7"
+  },
+  {
+    "method": "sparse",
+    "fit": 7411,
+    "updates": 1024,
+    "seconds": 1.6410407999937888,
+    "loss": 0.027533316984772682,
+    "sha256": "6477d3b4e991a090c83ddba8cf0cd5a35e97a7cf03552123f2c8a048932eff9c"
+  },
+  {
+    "method": "distance",
+    "fit": 7411,
+    "updates": 1024,
+    "seconds": 1.6410407999937888,
+    "loss": 0.0668378621339798,
+    "sha256": "2234e3e9c6306f8938ab2667b25fde9bc844b6c6c4858579a36a9830ea21650c"
+  },
+  {
+    "method": "damage",
+    "fit": 7411,
+    "updates": 1024,
+    "seconds": 1.6410407999937888,
+    "loss": 0.10668271780014038,
+    "sha256": "91ef11be2599ab246a4860f729a296f3f4cd40798f93ffccedf7e74c7f9bcaf8"
+  },
+  {
+    "method": "dose",
+    "fit": 7411,
+    "updates": 1024,
+    "seconds": 1.6410407999937888,
+    "loss": 0.025411328300833702,
+    "sha256": "2cbd816c8f64908e7d28496959bebf8c431b82c923d462d4387ccbd6c771cc4a"
+  },
+  {
+    "method": "combined",
+    "fit": 7411,
+    "updates": 1024,
+    "seconds": 1.6410407999937888,
+    "loss": 0.1643260270357132,
+    "sha256": "3f6c7a61e4efda41c9b4ba0216d834595b078063634c7886c673e94a5840a754"
+  },
+  {
+    "method": "blind",
+    "fit": 7411,
+    "updates": 1024,
+    "seconds": 1.6410407999937888,
+    "loss": 0.1774521768093109,
+    "sha256": "3bf198d587423f6cac7284c447ed95c47f91a0d0a50822ddc5b8da911d0f48db"
+  },
+  {
+    "method": "sparse",
+    "fit": 7411,
+    "updates": 1536,
+    "seconds": 2.6307622999956948,
+    "loss": 0.02667008340358734,
+    "sha256": "533dcdb8b943df1d75f55a3fbd0d3407d577710caa71362af2202928a91db4d9"
+  },
+  {
+    "method": "distance",
+    "fit": 7411,
+    "updates": 1536,
+    "seconds": 2.6307622999956948,
+    "loss": 0.06361570954322815,
+    "sha256": "96ecd156fdacb97eaa76997b902d3f58375f90e36466bf260f23b8921cacb74d"
+  },
+  {
+    "method": "damage",
+    "fit": 7411,
+    "updates": 1536,
+    "seconds": 2.6307622999956948,
+    "loss": 0.10573823004961014,
+    "sha256": "ce867c33fd0f6ab4ffaa2ef8dc8511d17bbf5ceaeb373495d9e1b3ce9169d7c3"
+  },
+  {
+    "method": "dose",
+    "fit": 7411,
+    "updates": 1536,
+    "seconds": 2.6307622999956948,
+    "loss": 0.02471785619854927,
+    "sha256": "dbabaffbc02bab822d56d021d143fea16032bf168bd419425edba91ab24c93a4"
+  },
+  {
+    "method": "combined",
+    "fit": 7411,
+    "updates": 1536,
+    "seconds": 2.6307622999956948,
+    "loss": 0.15982307493686676,
+    "sha256": "bdf12e69e6159c40ab310b63d9c35558d7702fe7acc5645833f7300d1111ea1c"
+  },
+  {
+    "method": "blind",
+    "fit": 7411,
+    "updates": 1536,
+    "seconds": 2.6307622999956948,
+    "loss": 0.17764630913734436,
+    "sha256": "6bb9d24211a44b6cb7a997bf9aefdf51778f8201f56160a0974f994c754fcc7e"
+  },
+  {
+    "method": "sparse",
+    "fit": 7411,
+    "updates": 2048,
+    "seconds": 3.6099061999921105,
+    "loss": 0.026514530181884766,
+    "sha256": "5cce17f94abf33bb512e695bc2c717c6e11118b1a88358882b2e1f706a415dc0"
+  },
+  {
+    "method": "distance",
+    "fit": 7411,
+    "updates": 2048,
+    "seconds": 3.6099061999921105,
+    "loss": 0.064580537378788,
+    "sha256": "31968342777b73d51bf12a86abeef0ad75c2e6c0919e92d2cfc545ada6486227"
+  },
+  {
+    "method": "damage",
+    "fit": 7411,
+    "updates": 2048,
+    "seconds": 3.6099061999921105,
+    "loss": 0.10999355465173721,
+    "sha256": "dbad8b6b2fd6229e0539b1a7fd078f0933b3dafcb6c18659250c4dbd0d837261"
+  },
+  {
+    "method": "dose",
+    "fit": 7411,
+    "updates": 2048,
+    "seconds": 3.6099061999921105,
+    "loss": 0.02377842739224434,
+    "sha256": "8d9fa43630299b1bf116998dfb4f45d51d712a5089c4a8e7267e2dfd7db33265"
+  },
+  {
+    "method": "combined",
+    "fit": 7411,
+    "updates": 2048,
+    "seconds": 3.6099061999921105,
+    "loss": 0.16446562111377716,
+    "sha256": "340ca7336da24c636a215ca0e7eda52f66cfffb4626fd27b8f890cb640f4aca4"
+  },
+  {
+    "method": "blind",
+    "fit": 7411,
+    "updates": 2048,
+    "seconds": 3.6099061999921105,
+    "loss": 0.182647243142128,
+    "sha256": "dfa4f2bac7890c9183ae783c7a6b83db616c91a56a2d37ad7ecb3758ca44fb66"
+  }
+]

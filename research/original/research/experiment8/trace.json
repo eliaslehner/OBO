@@ -1,0 +1,260 @@
+{
+  "sources": {
+    "utc": "2026-12-16 16:06:07 UTC",
+    "count": 9,
+    "enabled": [
+      "pubmed",
+      "arxiv",
+      "biorxiv",
+      "medrxiv",
+      "psyarxiv",
+      "chemrxiv",
+      "socarxiv",
+      "eartharxiv",
+      "hub"
+    ]
+  },
+  "voltage": {
+    "utc": "2026-12-16 16:06:07 UTC",
+    "count": 6,
+    "confidence": "good_match",
+    "warnings": [],
+    "hits": [
+      {
+        "source": "arxiv",
+        "id": "1407.4274v2",
+        "title": "Silicon-carbon bond inversions driven by 60 keV electrons in graphene",
+        "doi": "10.1103/PhysRevLett.113.115501",
+        "url": "https://arxiv.org/abs/1407.4274"
+      },
+      {
+        "source": "pubmed",
+        "id": "25259987",
+        "title": "Silicon-carbon bond inversions driven by 60-keV electrons in graphene.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25259987/"
+      },
+      {
+        "source": "pubmed",
+        "id": "29945442",
+        "title": "Electron-Beam Manipulation of Silicon Dopants in Graphene.",
+        "doi": "10.1021/acs.nanolett.8b02406",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29945442/"
+      },
+      {
+        "source": "arxiv",
+        "id": "1712.08755v3",
+        "title": "Electron-Beam Manipulation of Silicon Dopants in Graphene",
+        "doi": "10.1021/acs.nanolett.8b02406",
+        "url": "https://arxiv.org/abs/1712.08755"
+      },
+      {
+        "source": "arxiv",
+        "id": "1203.2372v2",
+        "title": "An accurate measurement of electron beam induced displacement cross sections for single-layer graphene",
+        "doi": "10.1103/PhysRevLett.108.196102",
+        "url": "https://arxiv.org/abs/1203.2372"
+      },
+      {
+        "source": "arxiv",
+        "id": "1710.09416v2",
+        "title": "Assembling Di- and Multiatomic Si Clusters in Graphene via Electron Beam Manipulation",
+        "doi": "10.1002/smll.201801771",
+        "url": "https://arxiv.org/abs/1710.09416"
+      }
+    ]
+  },
+  "carbon": {
+    "utc": "2026-12-16 16:06:08 UTC",
+    "count": 6,
+    "confidence": "good_match",
+    "warnings": [],
+    "hits": [
+      {
+        "source": "arxiv",
+        "id": "1203.2372v2",
+        "title": "An accurate measurement of electron beam induced displacement cross sections for single-layer graphene",
+        "doi": "10.1103/PhysRevLett.108.196102",
+        "url": "https://arxiv.org/abs/1203.2372"
+      },
+      {
+        "source": "pubmed",
+        "id": "23003063",
+        "title": "Accurate measurement of electron beam induced displacement cross sections for single-layer graphene.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23003063/"
+      },
+      {
+        "source": "arxiv",
+        "id": "2111.14498v1",
+        "title": "Three-dimensional description of vibration-assisted electron knock-on damage",
+        "doi": "10.1103/PhysRevB.105.235419",
+        "url": "https://arxiv.org/abs/2111.14498"
+      },
+      {
+        "source": "arxiv",
+        "id": "1811.04011v4",
+        "title": "Influence of temperature on the displacement threshold energy in graphene",
+        "doi": "10.1038/s41598-019-49565-4",
+        "url": "https://arxiv.org/abs/1811.04011"
+      },
+      {
+        "source": "pubmed",
+        "id": "31506494",
+        "title": "Influence of temperature on the displacement threshold energy in graphene.",
+        "doi": "10.1038/s41598-019-49565-4",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31506494/"
+      },
+      {
+        "source": "pubmed",
+        "id": "24389776",
+        "title": "Atomistic simulation and the mechanism of graphene amorphization under electron irradiation.",
+        "doi": "10.1039/c3nr05215j",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24389776/"
+      }
+    ]
+  },
+  "dwell": {
+    "utc": "2026-12-16 16:06:09 UTC",
+    "count": 6,
+    "confidence": "good_match",
+    "warnings": [],
+    "hits": [
+      {
+        "source": "arxiv",
+        "id": "1712.08755v3",
+        "title": "Electron-Beam Manipulation of Silicon Dopants in Graphene",
+        "doi": "10.1021/acs.nanolett.8b02406",
+        "url": "https://arxiv.org/abs/1712.08755"
+      },
+      {
+        "source": "arxiv",
+        "id": "1710.10338v1",
+        "title": "E-beam manipulation of Si atoms on graphene edges with aberration-corrected STEM",
+        "doi": "10.1007/s12274-018-2141-6",
+        "url": "https://arxiv.org/abs/1710.10338"
+      },
+      {
+        "source": "arxiv",
+        "id": "2311.17894v1",
+        "title": "Learning and Controlling Silicon Dopant Transitions in Graphene using Scanning Transmission Electron Microscopy",
+        "url": "https://arxiv.org/abs/2311.17894"
+      },
+      {
+        "source": "pubmed",
+        "id": "29945442",
+        "title": "Electron-Beam Manipulation of Silicon Dopants in Graphene.",
+        "doi": "10.1021/acs.nanolett.8b02406",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29945442/"
+      },
+      {
+        "source": "arxiv",
+        "id": "1708.01523v1",
+        "title": "Single atom manipulation and control in a scanning transmission electron microscope",
+        "doi": "10.1063/1.4998599",
+        "url": "https://arxiv.org/abs/1708.01523"
+      },
+      {
+        "source": "arxiv",
+        "id": "1710.09416v2",
+        "title": "Assembling Di- and Multiatomic Si Clusters in Graphene via Electron Beam Manipulation",
+        "doi": "10.1002/smll.201801771",
+        "url": "https://arxiv.org/abs/1710.09416"
+      }
+    ]
+  },
+  "cluster": {
+    "utc": "2026-12-16 16:06:10 UTC",
+    "count": 6,
+    "confidence": "good_match",
+    "warnings": [],
+    "hits": [
+      {
+        "source": "pubmed",
+        "id": "24981312",
+        "title": "Direct observation of atomic dynamics and silicon doping at a topological defect in graphene.",
+        "doi": "10.1002/anie.201403382",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24981312/"
+      },
+      {
+        "source": "arxiv",
+        "id": "1710.09416v2",
+        "title": "Assembling Di- and Multiatomic Si Clusters in Graphene via Electron Beam Manipulation",
+        "doi": "10.1002/smll.201801771",
+        "url": "https://arxiv.org/abs/1710.09416"
+      },
+      {
+        "source": "arxiv",
+        "id": "1708.01523v1",
+        "title": "Single atom manipulation and control in a scanning transmission electron microscope",
+        "doi": "10.1063/1.4998599",
+        "url": "https://arxiv.org/abs/1708.01523"
+      },
+      {
+        "source": "pubmed",
+        "id": "29945442",
+        "title": "Electron-Beam Manipulation of Silicon Dopants in Graphene.",
+        "doi": "10.1021/acs.nanolett.8b02406",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29945442/"
+      },
+      {
+        "source": "arxiv",
+        "id": "1712.08755v3",
+        "title": "Electron-Beam Manipulation of Silicon Dopants in Graphene",
+        "doi": "10.1021/acs.nanolett.8b02406",
+        "url": "https://arxiv.org/abs/1712.08755"
+      },
+      {
+        "source": "pubmed",
+        "id": "26207802",
+        "title": "Rotating Anisotropic Crystalline Silicon Nanoclusters in Graphene.",
+        "doi": "10.1021/acsnano.5b03476",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26207802/"
+      }
+    ]
+  },
+  "control": {
+    "utc": "2026-12-16 16:06:11 UTC",
+    "count": 6,
+    "confidence": "high_confidence_match",
+    "warnings": [
+      "100% of results lack DOI. Use filter_papers_with_doi to restrict to papers with DOI identifiers."
+    ],
+    "hits": [
+      {
+        "source": "arxiv",
+        "id": "2006.16210v2",
+        "title": "Model-based Reinforcement Learning for Semi-Markov Decision Processes with Neural ODEs",
+        "url": "https://arxiv.org/abs/2006.16210"
+      },
+      {
+        "source": "arxiv",
+        "id": "2203.09365v2",
+        "title": "Semi-Markov Offline Reinforcement Learning for Healthcare",
+        "url": "https://arxiv.org/abs/2203.09365"
+      },
+      {
+        "source": "arxiv",
+        "id": "2201.06827v2",
+        "title": "A sojourn-based approach to semi-Markov Reinforcement Learning",
+        "url": "https://arxiv.org/abs/2201.06827"
+      },
+      {
+        "source": "arxiv",
+        "id": "2605.04880v1",
+        "title": "A Harmonic Mean Formulation of Average Reward Reinforcement Learning in SMDPs",
+        "url": "https://arxiv.org/abs/2605.04880"
+      },
+      {
+        "source": "arxiv",
+        "id": "2505.15754v2",
+        "title": "Improving planning and MBRL with temporally-extended actions",
+        "url": "https://arxiv.org/abs/2505.15754"
+      },
+      {
+        "source": "arxiv",
+        "id": "2406.01163v3",
+        "title": "When to Sense and Control? A Time-adaptive Approach for Continuous-Time RL",
+        "url": "https://arxiv.org/abs/2406.01163"
+      }
+    ]
+  }
+}

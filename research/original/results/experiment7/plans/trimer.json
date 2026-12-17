@@ -1,0 +1,32 @@
+{
+  "format": "atomfab-evaluation-plan-v1",
+  "structure": {
+    "name": "trimer",
+    "nx": 3,
+    "ny": 2,
+    "target": [
+      0,
+      1,
+      7
+    ],
+    "protected": [
+      6
+    ],
+    "sensitive": [
+      4,
+      11
+    ],
+    "initial": null
+  },
+  "settings": {
+    "displacement": 3,
+    "actions": 18,
+    "exposure": 32,
+    "scenario": "fabrication"
+  },
+  "episodes": 500,
+  "si_slots": 6,
+  "manual": false,
+  "backend": "hybrid",
+  "sha256": "c474914d8aff8fd9c801b8331720366ea748e75c5c73cb9e86964466f7aeec7e"
+}

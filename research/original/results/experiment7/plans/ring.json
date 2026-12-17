@@ -1,0 +1,35 @@
+{
+  "format": "atomfab-evaluation-plan-v1",
+  "structure": {
+    "name": "ring",
+    "nx": 3,
+    "ny": 2,
+    "target": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9
+    ],
+    "protected": [
+      6
+    ],
+    "sensitive": [
+      4,
+      11
+    ],
+    "initial": null
+  },
+  "settings": {
+    "displacement": 3,
+    "actions": 18,
+    "exposure": 32,
+    "scenario": "fabrication"
+  },
+  "episodes": 500,
+  "si_slots": 6,
+  "manual": false,
+  "backend": "hybrid",
+  "sha256": "d72ed8a835b5702abc5673f83a78e60475bf8c66b43329dfbecf6e2344018a5f"
+}

@@ -1,0 +1,435 @@
+{
+  "sources": {
+    "calibrate.py": "da8e084842a8df1d5ed911022e6455c3c2bced340eab31934e4e14cb5d0ee5aa",
+    "environment.py": "839379b41e824ed5426bd89196c4d4a7537fae692bf00d1a70dcdf14aa91ca2c",
+    "train.py": "1eefca22bcb91e4d5bfbfdd4d0c94f7e97c0b23dbd06da43304714903cfb80cc",
+    "design.py": "42dada8180b4d43932007cfa6b518b6c3a0ff92058323781188e45ac0605265e"
+  },
+  "models": [
+    {
+      "seed": 14954781988156818910,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 85,
+        "unintended": 0,
+        "damage": 0,
+        "miss": 171
+      },
+      "estimate": 0.016232024626639217,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 85,
+      "factor": 0.0,
+      "fit": 1,
+      "trace_sha256": "e48682722ae012a22d9041377a899f4bf861c8c28f241739d9b9bb011088f570"
+    },
+    {
+      "seed": 13014945675975663239,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 94,
+        "unintended": 0,
+        "damage": 5,
+        "miss": 157
+      },
+      "estimate": 0.01803479346837734,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 94,
+      "factor": 0.0,
+      "fit": 2,
+      "trace_sha256": "f4f0738340601c181f579fe134084be5ebd4915a1f157678fd9dc571820ae004"
+    },
+    {
+      "seed": 16505074672341381592,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 92,
+        "unintended": 0,
+        "damage": 0,
+        "miss": 164
+      },
+      "estimate": 0.017094730312359686,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 92,
+      "factor": 0.0,
+      "fit": 3,
+      "trace_sha256": "585110992ccfd1a1d7b4a8f826c7c36575017af9adbb13e9604f5842ff5c2a4d"
+    },
+    {
+      "seed": 3470013562700279477,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 109,
+        "unintended": 0,
+        "damage": 0,
+        "miss": 147
+      },
+      "estimate": 0.019533552148706546,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 109,
+      "factor": 0.0,
+      "fit": 4,
+      "trace_sha256": "b2009072686e891c7dfe7ef85b4f03ebb15074a81ff8f8a640db79e4b8016345"
+    },
+    {
+      "seed": 5930960267791968671,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 98,
+        "unintended": 0,
+        "damage": 4,
+        "miss": 154
+      },
+      "estimate": 0.018463939750938723,
+      "exposure": 256,
+      "episodes": 17,
+      "md_swaps": 98,
+      "factor": 0.0,
+      "fit": 5,
+      "trace_sha256": "0c18804de14ba82a93d7eb6ba7e7f6042691fd57cce3147e8ab24c8010d8f64c"
+    },
+    {
+      "seed": 7088353953882017352,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 87,
+        "unintended": 17,
+        "damage": 2,
+        "miss": 150
+      },
+      "estimate": 0.3834319431424816,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 104,
+      "factor": 0.25,
+      "fit": 1,
+      "trace_sha256": "70ead729578e9987e24421ee0d98d5d5229b6f8c03b2e20d30a4bb2e146e397d"
+    },
+    {
+      "seed": 1318601463609669478,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 92,
+        "unintended": 12,
+        "damage": 2,
+        "miss": 150
+      },
+      "estimate": 0.2853658536245059,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 104,
+      "factor": 0.25,
+      "fit": 2,
+      "trace_sha256": "4b2c819f9613dfba75387204fe745842cfa6de42d91b29c0072a8aa87708dd33"
+    },
+    {
+      "seed": 12656724920858208256,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 95,
+        "unintended": 16,
+        "damage": 1,
+        "miss": 144
+      },
+      "estimate": 0.3777777644366021,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 111,
+      "factor": 0.25,
+      "fit": 3,
+      "trace_sha256": "92647b8df6599fdf06b5bc690ccfe78d004c0f7e04c8521a1daca56b7bf8b0bc"
+    },
+    {
+      "seed": 17239911655199973465,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 75,
+        "unintended": 17,
+        "damage": 2,
+        "miss": 162
+      },
+      "estimate": 0.3580110490784182,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 92,
+      "factor": 0.25,
+      "fit": 4,
+      "trace_sha256": "049504cabb8b60125ff42ac5987bf0f3879bf6c86717d72fc32b20cefd32d6da"
+    },
+    {
+      "seed": 4599358685941412695,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 101,
+        "unintended": 12,
+        "damage": 1,
+        "miss": 142
+      },
+      "estimate": 0.2999999997511487,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 113,
+      "factor": 0.25,
+      "fit": 5,
+      "trace_sha256": "86673ab718e0efb60d8d31df3daa968e7c8bcce909cd1c19f47f42f84959f53b"
+    },
+    {
+      "seed": 15637060097895089135,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 90,
+        "unintended": 28,
+        "damage": 4,
+        "miss": 134
+      },
+      "estimate": 0.6361899106460447,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 118,
+      "factor": 0.5,
+      "fit": 1,
+      "trace_sha256": "986ba0e4d756d70b8bf274b5fb1028c96262b24526ec8bffcc2d0fccf8fcfaea"
+    },
+    {
+      "seed": 17859733125676605976,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 93,
+        "unintended": 20,
+        "damage": 2,
+        "miss": 141
+      },
+      "estimate": 0.4638028036772125,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 113,
+      "factor": 0.5,
+      "fit": 2,
+      "trace_sha256": "f89258dc9783f21a2709af618ca48e00504677a4121a8c02538c2f33b24cffe0"
+    },
+    {
+      "seed": 3787002448257274150,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 107,
+        "unintended": 23,
+        "damage": 1,
+        "miss": 125
+      },
+      "estimate": 0.5758849878729667,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 130,
+      "factor": 0.5,
+      "fit": 3,
+      "trace_sha256": "77bf04da9162c4ffe6a08794c4a2a65d56e8f124c8469bb0607172b3c4beda13"
+    },
+    {
+      "seed": 10326490871762711355,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 89,
+        "unintended": 22,
+        "damage": 4,
+        "miss": 141
+      },
+      "estimate": 0.5018142714939339,
+      "exposure": 256,
+      "episodes": 17,
+      "md_swaps": 111,
+      "factor": 0.5,
+      "fit": 4,
+      "trace_sha256": "51afc2e5fdc524161ac0c40c4da67146a786858d038494be6263ab3c2be9aef2"
+    },
+    {
+      "seed": 18106853099762697821,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 96,
+        "unintended": 16,
+        "damage": 2,
+        "miss": 142
+      },
+      "estimate": 0.3824999792136159,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 112,
+      "factor": 0.5,
+      "fit": 5,
+      "trace_sha256": "b94483f9c3949a6448c570c681af0fb5ddcfb6b7a0f194ba95600bd38607e431"
+    },
+    {
+      "seed": 9498697127427075281,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 105,
+        "unintended": 32,
+        "damage": 1,
+        "miss": 118
+      },
+      "estimate": 0.770824439097169,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 137,
+      "factor": 0.75,
+      "fit": 1,
+      "trace_sha256": "05b9c40f9b4b7218b11cd4efe541472d4a631adb6048df669a478520fb93bf99"
+    },
+    {
+      "seed": 15592754202127106683,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 96,
+        "unintended": 35,
+        "damage": 1,
+        "miss": 124
+      },
+      "estimate": 0.7913667083907573,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 131,
+      "factor": 0.75,
+      "fit": 2,
+      "trace_sha256": "3caff3103cbfe72d8da02958cd116f3a77283eca4c59d192600c8628821e790b"
+    },
+    {
+      "seed": 16319864976894590293,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 100,
+        "unintended": 24,
+        "damage": 3,
+        "miss": 129
+      },
+      "estimate": 0.5805378630839151,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 124,
+      "factor": 0.75,
+      "fit": 3,
+      "trace_sha256": "f2b70dae58749237ee7c4e10ea7ee99fdf5cef65f56fe677e1c0a3c9e52200da"
+    },
+    {
+      "seed": 15660545746517763454,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 101,
+        "unintended": 29,
+        "damage": 2,
+        "miss": 124
+      },
+      "estimate": 0.694591881351848,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 130,
+      "factor": 0.75,
+      "fit": 4,
+      "trace_sha256": "a601c877e280df11602ee664c8de1aa305b8c8a164f593dc8bdcc46225f58648"
+    },
+    {
+      "seed": 12884989941283261835,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 94,
+        "unintended": 34,
+        "damage": 3,
+        "miss": 125
+      },
+      "estimate": 0.7729444457990169,
+      "exposure": 256,
+      "episodes": 17,
+      "md_swaps": 128,
+      "factor": 0.75,
+      "fit": 5,
+      "trace_sha256": "eb8a8e4ca1e6ea7513e08d5b1076bfb848d03c2c16eb35668f71ee5f3a7d9ce5"
+    },
+    {
+      "seed": 1286607956669889319,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 104,
+        "unintended": 36,
+        "damage": 4,
+        "miss": 112
+      },
+      "estimate": 0.8471103217980089,
+      "exposure": 256,
+      "episodes": 17,
+      "md_swaps": 140,
+      "factor": 1.0,
+      "fit": 1,
+      "trace_sha256": "7cddddcb2ba0250d649adb87520bc7bbf7f8bd1f3c89b45f01bfbf8ca64b4162"
+    },
+    {
+      "seed": 15994685356640666751,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 107,
+        "unintended": 42,
+        "damage": 2,
+        "miss": 105
+      },
+      "estimate": 0.9130710507457542,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 149,
+      "factor": 1.0,
+      "fit": 2,
+      "trace_sha256": "3e8957199057670ea3b086adcf0bd811489258a33386e9f3f022969d9249aacc"
+    },
+    {
+      "seed": 13480535964072201482,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 91,
+        "unintended": 43,
+        "damage": 3,
+        "miss": 119
+      },
+      "estimate": 0.8911578963256054,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 134,
+      "factor": 1.0,
+      "fit": 3,
+      "trace_sha256": "949130162d37a330d5d9f69672c62fc433f874f47a84425c8c6ef91cd8780575"
+    },
+    {
+      "seed": 15152532111905695157,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 88,
+        "unintended": 48,
+        "damage": 2,
+        "miss": 118
+      },
+      "estimate": 0.9221439806676586,
+      "exposure": 256,
+      "episodes": 16,
+      "md_swaps": 136,
+      "factor": 1.0,
+      "fit": 4,
+      "trace_sha256": "151a4d192af61fbdeb00b6a0e6fb5e2a4765fc38d520e50273d79b3f92073885"
+    },
+    {
+      "seed": 11067672995143997253,
+      "backend": "hybrid",
+      "counts": {
+        "exchange": 103,
+        "unintended": 47,
+        "damage": 1,
+        "miss": 105
+      },
+      "estimate": 0.9355812438365341,
+      "exposure": 256,
+      "episodes": 15,
+      "md_swaps": 150,
+      "factor": 1.0,
+      "fit": 5,
+      "trace_sha256": "e3090786acc45543c32a470360b7835997923053ade37acbd56e6d51430fc1a8"
+    }
+  ]
+}
