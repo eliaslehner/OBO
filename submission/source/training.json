@@ -1,0 +1,41 @@
+{
+  "algorithm": "Masked Double DQN",
+  "architecture": "48-32-32-1 graph convolution and edge readout",
+  "training_seeds": [
+    7103
+  ],
+  "steps": 8192,
+  "training_targets": 50,
+  "backend": "hybrid",
+  "settings": {
+    "displacement": 3,
+    "actions": 18,
+    "exposure": 32,
+    "scenario": "fabrication"
+  },
+  "updates": 2048,
+  "batch": 256,
+  "gamma": 0.97,
+  "target_period": 64,
+  "reward": "combined",
+  "weights": {
+    "success": 1,
+    "progress": 0.2,
+    "damage": -1,
+    "exposure": -0.015
+  },
+  "checkpoint": "combined-7103-2048.npz",
+  "checkpoint_sha256": "7a9d1c2da8dd7107cac0923b6558e80940fa23c3060554985ce3e02fa06e6732",
+  "evaluation_digest": "1123b40a1c3ceab9d67b907e715967aa181863b3723e3d89d0fd2376bea00588",
+  "evaluation_episodes": 4000,
+  "evaluation_seed": 7342332798894398940,
+  "versions": {
+    "atomfab-gym": "0.6.3",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "jax": "0.8.3",
+    "jax-md": "0.2.29",
+    "gymnasium": "1.4.0",
+    "ase": "3.30.0"
+  }
+}

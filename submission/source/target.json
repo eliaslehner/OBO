@@ -1,0 +1,22 @@
+{
+  "format": "graphene-design-v1",
+  "structure": {
+    "name": "C1",
+    "nx": 3,
+    "ny": 2,
+    "target": [
+      1,
+      3,
+      5,
+      9
+    ],
+    "protected": [
+      6
+    ],
+    "sensitive": [
+      4,
+      11
+    ],
+    "initial": null
+  }
+}

@@ -1,0 +1,11 @@
+* text=auto eol=lf
+submission/source/** -text whitespace=cr-at-eol
+*.npz binary
+*.gz binary
+*.zip binary
+*.mp4 binary
+*.pdf binary
+*.png binary
+*.woff2 binary
+*.webp binary
+web/site.js -diff

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}} | Fabrication report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8f4;color:#152b2b;font:16px/1.5 "Inter",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:2rem clamp(1rem,4vw,3rem)}header{border-bottom:2px solid #19665c}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;margin:.4em 0;overflow-wrap:anywhere}
+h2{font-size:1.35rem;margin:1.5em 0 .5em}h3,figcaption{font-size:1rem;font-weight:650}
+figure{margin:0;background:white;border:1px solid #d3dcd2;border-radius:.5em;padding:.8em}
+canvas{display:block;width:100%;height:auto}section{margin:1.4em 0}.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em}
+.controls{display:flex;flex-wrap:wrap;gap:.7em;align-items:center;margin:.7em 0}select,button{font:inherit;color:inherit;padding:.3em .6em}
+.replay{max-width:760px}table{border-collapse:collapse;width:100%;background:white}td,th{padding:.45em .6em;text-align:right;border-bottom:1px solid #d3dcd2;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}.scroll{overflow:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85em}
+small{color:#3b5350}summary{cursor:pointer;font-weight:600}.legend{display:flex;gap:1em;flex-wrap:wrap}
+@media(max-width:600px){.panels{grid-template-columns:1fr}.panels figure{max-width:380px}}
+</style></head><body><main><header><small>Graphene fabrication report</small><h1>{{NAME}}</h1>
+<p id="description"></p><p id="geometry"></p></header>
+<section><h2>Fabrication replay</h2>
+<div class="controls"><label>Controller <select id="controller"></select></label>
+<label>Episode <select id="episode"></select></label></div>
+<div class="panels">
+<figure><figcaption>Declared target</figcaption><canvas id="target" width="520" height="300"></canvas></figure>
+<figure><figcaption>Initial configuration</figcaption><canvas id="initial" width="520" height="300"></canvas></figure>
+<figure><figcaption>Final configuration</figcaption><canvas id="final" width="520" height="300"></canvas></figure>
+</div><p class="legend"><span style="color:#105c74">● Silicon</span><span style="color:#1c8052">◎ Target</span>
+<span style="color:#794781">● Protected carbon</span><span style="color:#ad660b">● Sensitive site</span>
+<span style="color:#ad3619">◎ Requested site</span><span style="color:#1545bd">◎ Landing</span></p>
+<figure class="replay"><canvas id="animation" width="800" height="350" aria-label="Animated substitutional exchanges"></canvas>
+<div class="controls"><button id="play">Play</button><label>Action <input id="frame" type="range" min="0" value="0"></label><output id="caption"></output></div>
+<div id="command"></div><strong id="budgets"></strong></figure>
+<small>Opposite edges of the sheet connect periodically. Playback advances one recorded command per frame.</small>
+<div class="scroll" id="outcome"></div>
+<details><summary>Selected episode metrics and seed</summary><pre id="metrics"></pre></details></section>
+<section><h2>Reliability across evaluation seeds</h2><div class="scroll" id="summary"></div>
+<small>Completion rates include every declared trial. Means and population standard deviations use valid trials.</small></section>
+<section><h2>Paired policy comparisons</h2><div class="scroll" id="comparisons"></div>
+<small>Positive improvements favor the policy. Resource comparisons include completed and incomplete valid trials. A dash indicates an undefined ratio.</small></section>
+<details><summary>Training, evaluation settings and reproducibility</summary><pre id="config"></pre></details>
+<p><small><span id="simulator"></span> Exposure is measured in synthetic units. Runtime measures computation. Experimental feasibility and physical fabrication time are unverified.</small></p>
+</main><script id="data" type="application/json">{{DATA}}</script><script>
+"use strict";
+const {report, geometry} = JSON.parse(document.getElementById("data").textContent);
+const design = report.declaration.structure;
+const el = id => document.getElementById(id);
+const format = n => n == null ? "—" : Number(n.toPrecision(4)).toString();
+const pretty = value => JSON.stringify(value, null, 2);
+const meanStd = metric => format(metric.mean) + " ± " + format(metric.std);
+const asPct = rate => format(100 * rate) + "%";
+function table(id, headings, rows) {
+    const table = document.createElement("table");
+    for (const [index, values] of [headings, ...rows].entries()) {
+        const row = table.insertRow();
+        for (const value of values) {
+            const cell = document.createElement(index === 0 ? "th" : "td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        }
+    }
+    el(id).replaceChildren(table);
+}
+el("description").textContent = report.agent_description;
+el("simulator").textContent = report.declaration.backend === "hybrid"
+    ? "JAX MD relaxes each proposed swap. The replay shows site assignments after each command."
+    : "The fast simulator samples synthetic exchanges and damage on a fixed site graph.";
+if (report.target_geometry) {
+    const g = report.target_geometry;
+    el("geometry").textContent = g.silicon_count + " target Si · " + g.adjacent_si_pairs +
+        " adjacent Si pairs · " + g.connected_si_groups + " connected groups · largest group " + g.largest_si_group + " Si";
+}
+table("summary", ["Controller","Exact","Damage-free","Valid / total","Accuracy (%)","Exposure","Actions","Compute (s)"],
+    Object.entries(report.summaries).map(([name,s]) => [name,asPct(s.completion_rate),asPct(s.damage_free_completion_rate),
+        s.valid_episodes+" / "+s.episodes,meanStd(s.accuracy_pct),meanStd(s.exposure),meanStd(s.actions),meanStd(s.episode_s)]));
+table("comparisons", ["Reference","Valid pairs","Accuracy gain (%)","Exposure saved (%)","Actions saved (%)","Damage reduced (%)"],
+    Object.entries(report.comparisons).map(([name,c]) => [name,c.paired_valid_episodes,...["accuracy_pct","exposure","actions","damage_events"].map(k => format(c[k].improvement_pct))]));
+const {runs,summaries,comparisons,...config} = report;
+el("config").textContent = pretty({...config,summaries,comparisons,episode_seeds:Object.values(runs)[0].map(r=>r.episode_seed)});
+for(const name of Object.keys(runs)) el("controller").add(new Option(name,name));
+for(let i=0;i<Object.values(runs)[0].length;i++) el("episode").add(new Option(i+1,i));
+const targets = new Set(design.target), protectedSites = new Set(design.protected), sensitive = new Set(design.sensitive);
+const bounds = geometry.xy.reduce(([xmin,ymin,xmax,ymax],[x,y]) =>
+    [Math.min(xmin,x),Math.min(ymin,y),Math.max(xmax,x),Math.max(ymax,y)], [Infinity,Infinity,-Infinity,-Infinity]);
+function draw(id, sites, focus, landing) {
+    const canvas = el(id), ctx = canvas.getContext("2d"), {width:w,height:h} = canvas;
+    const [xmin,ymin,xmax,ymax] = bounds;
+    const scale = Math.min((w-32)/(xmax-xmin),(h-32)/(ymax-ymin));
+    const coords = geometry.xy.map(([x,y]) => [(x-(xmin+xmax)/2)*scale+w/2, h/2-(y-(ymin+ymax)/2)*scale]);
+    const radius = Math.max(1.5,Math.min(8,scale*.25)), occupied=new Set(sites);
+    ctx.clearRect(0,0,w,h);ctx.lineWidth=1.2;ctx.strokeStyle="#c6d0d0";ctx.beginPath();
+    for(const [a,b] of geometry.bonds){ctx.moveTo(...coords[a]);ctx.lineTo(...coords[b]);}ctx.stroke();
+    coords.forEach(([x,y],i)=>{
+        ctx.fillStyle=occupied.has(i)?"#105c74":protectedSites.has(i)?"#794781":sensitive.has(i)?"#cc861e":"#a1adae";
+        ctx.beginPath();ctx.arc(x,y,radius,0,2*Math.PI);ctx.fill();
+        if(targets.has(i)||i===focus){
+            ctx.beginPath();ctx.arc(x,y,radius+2.5,0,2*Math.PI);
+            ctx.strokeStyle=i===focus?"#ad3619":"#1c8052";ctx.lineWidth=2;ctx.stroke();
+        }
+        if(i===landing){
+            ctx.beginPath();ctx.arc(x,y,radius+6,0,2*Math.PI);
+            ctx.strokeStyle="#1545bd";ctx.lineWidth=2;ctx.stroke();
+        }
+    });
+}
+let episode, timer;
+function frame(){
+    const i=Number(el("frame").value), f=episode.frames[i];
+    draw("animation",f.sites,f.requested_site ?? f.focus,f.landing);
+    el("caption").textContent=i+" / "+(episode.frames.length-1)+" · "+f.event+" · exposure "+f.exposure;
+    const limits=report.declaration.settings;
+    el("budgets").textContent="Remaining: "+(f.remaining_actions ?? limits.actions-i)+" actions · "+
+        (f.remaining_exposure ?? limits.exposure-f.exposure)+" synthetic units";
+    const request = f.requested_site ?? f.focus;
+    el("command").textContent=i===0 ? "Before the first command" :
+        "Command "+(f.action ?? "invalid")+" · "+
+        (f.origin == null ? "" : "Si "+f.slot+" at "+f.origin+" → neighbor "+f.neighbor+" · ")+
+        "requested site "+(request ?? "—")+" · requested units "+(f.requested_exposure ?? "—")+
+        " · delivered "+(f.step_exposure ?? f.exposure-episode.frames[i-1].exposure)+
+        " · landing "+(f.landing ?? "none")+
+        (f.relaxation_fs == null ? "" : " · MD relaxation "+f.relaxation_fs+" fs");
+}
+function stop(){clearInterval(timer);timer=null;el("play").textContent="Play";}
+function select(){
+    stop();episode=runs[el("controller").value][Number(el("episode").value)];
+    draw("target",design.target);draw("initial",episode.initial);draw("final",episode.final);
+    const m=episode.metrics;
+    table("outcome",["Si atoms","Start hops","Final hops","Accuracy","Damage events","Exposure (units)","Actions","Hops/action","Hops/unit"],
+        [[m.silicon_count,m.initial_distance,m.final_distance,format(m.accuracy_pct)+"%",m.damage_events,
+          m.exposure,m.actions,format(m.distance_per_action),format(m.distance_per_exposure)]]);
+    el("metrics").textContent=pretty({episode_seed:episode.episode_seed,...episode.metrics});
+    el("frame").max=episode.frames.length-1;el("frame").value=0;frame();
+}
+el("controller").onchange=el("episode").onchange=select;
+el("frame").oninput=()=>{stop();frame();};
+el("play").onclick=()=>{
+    if(timer){stop();return;}
+    if(Number(el("frame").value)>=episode.frames.length-1) el("frame").value=0;
+    frame();el("play").textContent="Pause";
+    timer=setInterval(()=>{
+        const next=Number(el("frame").value)+1;
+        if(next>=episode.frames.length){stop();return;}
+        el("frame").value=next;frame();
+    },350);
+};
+select();
+</script></body></html>
