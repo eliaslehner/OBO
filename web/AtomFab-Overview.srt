@@ -1,0 +1,182 @@
+1
+00:00:00,320 --> 00:00:01,826
+Where would you aim the beam?
+
+2
+00:00:01,826 --> 00:00:03,883
+At carbon one, or carbon twenty-two?
+
+3
+00:00:04,366 --> 00:00:08,882
+Here, four silicon atoms have to fill
+the white rings in a sheet of graphene.
+
+4
+00:00:09,365 --> 00:00:12,035
+This is One Bond Over, or OBO.
+
+5
+00:00:12,035 --> 00:00:15,118
+Our agent has never seen this
+target, C1, in training.
+
+6
+00:00:15,600 --> 00:00:17,447
+Two rings are already full.
+
+7
+00:00:17,447 --> 00:00:19,439
+The tricky part is reaching site five.
+
+8
+00:00:19,922 --> 00:00:21,795
+It aims at twenty-two.
+
+9
+00:00:21,795 --> 00:00:24,759
+Watch the silicon atom trade
+places with that carbon.
+
+10
+00:00:25,242 --> 00:00:28,454
+Next, it moves a different atom
+into the ring at site one.
+
+11
+00:00:28,937 --> 00:00:32,003
+Now a stronger shot brings
+the first atom home.
+
+12
+00:00:32,003 --> 00:00:34,179
+Three shots, four occupied targets.
+
+13
+00:00:34,662 --> 00:00:36,695
+Start again with the same seed.
+
+14
+00:00:36,695 --> 00:00:39,412
+The dose-aware baseline
+goes for site one first.
+
+15
+00:00:39,895 --> 00:00:42,274
+Its second shot damages the sheet.
+
+16
+00:00:42,274 --> 00:00:43,514
+That's the end of the run.
+
+17
+00:00:43,997 --> 00:00:45,778
+But look at episode four.
+
+18
+00:00:45,778 --> 00:00:49,000
+This time, our agent aims at
+one and lands at nineteen.
+
+19
+00:00:49,483 --> 00:00:51,961
+It recovers, then misses three times.
+
+20
+00:00:51,961 --> 00:00:53,562
+Shot seven causes damage.
+
+21
+00:00:54,044 --> 00:00:56,483
+The baseline finishes in three shots.
+
+22
+00:00:56,483 --> 00:00:58,559
+So how often does each strategy work?
+
+23
+00:00:59,042 --> 00:01:03,073
+First, we trained on fifty other
+designs in the hybrid simulator.
+
+24
+00:01:03,555 --> 00:01:05,857
+A graph network scores each legal choice
+
+25
+00:01:05,857 --> 00:01:08,711
+of silicon atom, neighboring
+carbon and dose.
+
+26
+00:01:09,194 --> 00:01:11,702
+We used Double DQN.
+
+27
+00:01:11,702 --> 00:01:13,602
+One network picks the next move,
+
+28
+00:01:13,602 --> 00:01:15,804
+and a delayed copy estimates its value.
+
+29
+00:01:16,287 --> 00:01:19,023
+The reward favors progress and completion.
+
+30
+00:01:19,023 --> 00:01:21,030
+Damage and exposure cost points.
+
+31
+00:01:21,513 --> 00:01:24,766
+Then we gave four controllers
+the same 4,000 scenarios.
+
+32
+00:01:25,249 --> 00:01:27,536
+Random aim rarely works.
+
+33
+00:01:27,536 --> 00:01:30,444
+A greedy controller finishes
+about two thirds of the builds.
+
+34
+00:01:30,927 --> 00:01:34,936
+Our agent finished 3,541 builds.
+
+35
+00:01:34,936 --> 00:01:37,161
+That's ten more than the
+dose-aware baseline.
+
+36
+00:01:37,644 --> 00:01:39,756
+The gap is too small to call a clear win.
+
+37
+00:01:40,239 --> 00:01:42,150
+The bigger difference is damage.
+
+38
+00:01:42,150 --> 00:01:44,630
+Our agent damaged ninety-nine fewer sheets.
+
+39
+00:01:45,113 --> 00:01:49,489
+The cost? Roughly two extra exposure
+units per attempt, and more shots.
+
+40
+00:01:49,972 --> 00:01:52,003
+These are synthetic units.
+
+41
+00:01:52,003 --> 00:01:54,141
+They don't measure seconds
+under a real beam.
+
+42
+00:01:54,624 --> 00:01:59,320
+On this target, the agent traded extra
+exposure for a lower risk of damage.
