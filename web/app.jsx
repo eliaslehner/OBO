@@ -23,7 +23,7 @@ const currentRoute = () => routes.find(([id]) => "#" + id === location.hash) ?? 
 const movie = "../submission/AtomFab-Overview.mp4"
 const srt = "../submission/AtomFab-Overview.srt"
 const resources = [
-  ["Film (1:49)", movie, Film],
+  ["Film (2:00)", movie, Film],
   ["Two-page summary", "../submission/AtomFab-Hackathon-Summary.pdf", FileText],
   ["English captions", srt, FileText],
   ["Policy and C1 replay", "../submission/fabrication.zip", Box],
@@ -50,7 +50,7 @@ function Cover({watch}) {
       <p className="intro">Can a learned beam controller place four silicon atoms in simulated graphene? We tested it on a target it had never seen.</p>
       <div className="actions">
         <a className="cta" href="#win" rel="next">Replay C1 <ArrowRight/></a>
-        <Button variant="ghost" className="watch" onClick={watch}><span><Play fill="currentColor"/></span>Watch film <small>1:49</small></Button>
+        <Button variant="ghost" className="watch" onClick={watch}><span><Play fill="currentColor"/></span>Watch film <small>2:00</small></Button>
       </div>
     </div>
   </section>
@@ -67,7 +67,7 @@ function FilmPlayer() {
         return <p key={i}><time>{time.slice(3,8)}</time>{lines.join(" ")}</p>
       })}
     </details>
-    <p className="credit">Narration by hexgrad/Kokoro-82M · <a href={srt} download>English captions</a> · <a href={movie} download>Download film</a></p>
+    <p className="credit">English voice · Elias Lehner · <a href={srt} download>English captions</a> · <a href={movie} download>Download film</a></p>
   </>
 }
 
@@ -193,7 +193,7 @@ function App() {
           <><Resources/>
             <p className="credit">Supplementary studies</p>
             <nav className="study-links" aria-label="Supplementary studies">{menu(studies.map(([name, [key]])=>[key,name]))}</nav>
-            <p className="credit">Simulation by AtomFab Gym · Literature via Valency MCP · Codex assistance · Kokoro-82M narration</p>
+            <p className="credit">Simulation by AtomFab Gym · Literature via Valency MCP · Codex assistance</p>
             <p className="tip">Use ← and → to browse or F for full screen. Open report.html in the extracted ZIP for all four controllers.</p>
           </>}
       </DialogContent>

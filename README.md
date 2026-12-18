@@ -2,7 +2,7 @@
 
 **Can a graph policy place four silicon atoms on a target it never saw in training?** In simulated graphene, the agent completed **3,541 of 4,000** builds on C1. The dose-aware baseline completed 3,531. The agent damaged 99 fewer sheets, but used 2.08 more synthetic exposure units per attempt.
 
-[Watch the film (1:49)](submission/AtomFab-Overview.mp4) / [English captions](submission/AtomFab-Overview.srt) / [Two-page PDF](submission/AtomFab-Hackathon-Summary.pdf) / [Notebook](submission/OBO.ipynb) / [Submission ZIP](submission/fabrication.zip) / [Offline demo](web/index.html)
+[Watch the film (2:00)](submission/AtomFab-Overview.mp4) / [English captions](submission/AtomFab-Overview.srt) / [Two-page PDF](submission/AtomFab-Hackathon-Summary.pdf) / [Notebook](submission/OBO.ipynb) / [Submission ZIP](submission/fabrication.zip) / [Offline demo](web/index.html)
 
 <picture>
   <source media="(max-width: 580px)" srcset="assets/episode-5-mobile.svg">
@@ -53,4 +53,4 @@ python scripts/check_replay.py --live --notebook
 
 [Policy source](submission/source/policy.py) / [Evidence guide](evaluation/README.md) / [Model card](research/MODEL_CARD.md) / [Reproduction](research/REPRODUCE.md) / [Challenge](challenge.md)
 
-Elias Lehner, TU Wien. Built with Gregory Lorenz’s AtomFab Gym. [Valency MCP](research/valency.md) supported the literature search. Codex assisted with implementation, analysis, verification, writing and production. Narration uses hexgrad/Kokoro-82M. [MIT license](LICENSE) / [Credits and prior work](THIRD_PARTY_NOTICES.md)
+Elias Lehner, TU Wien. Built with Gregory Lorenz’s AtomFab Gym. [Valency MCP](research/valency.md) supported the literature search. Codex assisted with implementation, analysis, verification, writing and production. Elias Lehner supplied the English voice track. [MIT license](LICENSE) / [Credits and prior work](THIRD_PARTY_NOTICES.md)

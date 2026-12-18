@@ -69,8 +69,17 @@ async page => {
   await click(".watch")
   await page.waitForFunction(() => {
     const v=document.querySelector("video")
-    return v && v.duration===109 && v.currentTime>0 && v.textTracks[0]?.cues?.length===37
+    return v && v.duration===120 && v.currentTime>0 && v.textTracks[0]?.cues?.length===37
   }, null, {timeout:6000})
+  const film = page.locator("video")
+  await film.evaluate(v => v.pause())
+  for (const [seconds, text] of [[43, "episode four"], [89, "3,541 builds"], [116, "lower risk of damage"]]) {
+    await film.evaluate((v, time) => { v.currentTime = time }, seconds)
+    await page.waitForFunction(expected => {
+      const v = document.querySelector("video")
+      return !v.seeking && v.textTracks[0].activeCues?.[0]?.text.includes(expected)
+    }, text, { timeout: 3500 })
+  }
   await press("Escape")
   check(!await page.locator("video").count(),"Video still mounted")
   await press("c")

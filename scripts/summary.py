@@ -68,7 +68,7 @@ table+small{margin-top:9px}
 <div><h2>Fresh evaluation</h2><p>C1 requires sites 1, 3, 5 and 9. Each start is three exchanges away, with 18 shots and 32 units available. The evaluation seed was 7342332798894398940. Exposure here has no conversion to seconds.</p></div>
 <div><h2>Limits</h2><p>Across five fits, C1 averaged 84.10% completion and C2 averaged 53.35%. Fit 7103 reached just 30.83% on C2. A planner tailored to C1 reached 93.03%. No microscope experiment was performed.</p></div>
 </div>
-<small class="note">Evidence in submission/fabrication.zip, research/tables/validation.csv and transfer.csv. Simulation by Gregory Lorenz’s AtomFab Gym 0.6.3. Literature via Valency MCP. Codex assisted with code, checks and writing. Film narration uses hexgrad/Kokoro-82M.</small>
+<small class="note">Evidence in submission/fabrication.zip, research/tables/validation.csv and transfer.csv. Simulation by Gregory Lorenz’s AtomFab Gym 0.6.3. Literature via Valency MCP. Codex assisted with code, checks and writing. English voice by Elias Lehner.</small>
 <footer>One Bond Over &nbsp; / &nbsp; github.com/eliaslehner/OBO<span>02 / 02</span></footer>
 </section></body></html>""".replace("HEADER",header).replace("ROWS",rows)
 
